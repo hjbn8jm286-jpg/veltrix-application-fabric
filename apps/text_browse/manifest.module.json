@@ -1,7 +1,8 @@
 {
   "module_id": "mod.text.browse",
   "app_id": "app.text.browse",
-  "version": "0.1.0",
+  "version": "0.2.0",
+  "interface_version": "1.0",
   "developer": "veltrix.fabric.tests",
   "capabilities": [
     {
@@ -15,7 +16,19 @@
       "timeout_ms": 2000,
       "side_effects": [
         "update_module_state"
-      ]
+      ],
+      "capability_id": "cap.browse",
+      "interface_version": "1.0",
+      "compatible_range": ">=1.0,<2.0",
+      "error_states": [
+        "timeout",
+        "denied",
+        "crash",
+        "incompatible"
+      ],
+      "resource_limits": {
+        "cpu_ms": 100
+      }
     },
     {
       "name": "emit",
@@ -26,7 +39,19 @@
         "read"
       ],
       "timeout_ms": 2000,
-      "side_effects": []
+      "side_effects": [],
+      "capability_id": "cap.emit",
+      "interface_version": "1.0",
+      "compatible_range": ">=1.0,<2.0",
+      "error_states": [
+        "timeout",
+        "denied",
+        "crash",
+        "incompatible"
+      ],
+      "resource_limits": {
+        "cpu_ms": 100
+      }
     }
   ],
   "dependencies": [],
@@ -41,5 +66,5 @@
   },
   "state_schema": "ModuleState.v1",
   "composable": true,
-  "signature": "8ee389edd2f80e04bd77ce095ec4d8b2c3c4b739a4ff557ffdfca42b91f12899"
+  "signature": "d6ef5b5ab121113346d0c032eeba498c4c0d0637c121eadedacc883bb7de11bd"
 }

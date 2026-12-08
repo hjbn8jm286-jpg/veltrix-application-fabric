@@ -1,0 +1,12 @@
+{
+  "app_id": "app.report.builder",
+  "name": "Report Builder",
+  "version": "0.2.0",
+  "developer": "veltrix.fabric.tests",
+  "modules": [
+    "mod.report.builder"
+  ],
+  "signature": "f93382af4a460abf64e77eb97597d6b83584bff08825d3c42bc146c1f92cecb8",
+  "traditional_window_ok": true,
+  "decomposable": true
+}

@@ -1,0 +1,12 @@
+{
+  "app_id": "app.incompatible.v2",
+  "name": "Incompatible V2",
+  "version": "0.2.0",
+  "developer": "veltrix.fabric.tests",
+  "modules": [
+    "mod.incompatible.v2"
+  ],
+  "signature": "47025003e3a343b41449282db8cca579ae9163c3f3a90e3b46205695f00352ad",
+  "traditional_window_ok": true,
+  "decomposable": true
+}

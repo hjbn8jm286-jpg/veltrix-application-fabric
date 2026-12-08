@@ -14,6 +14,8 @@ class Lifecycle(str, Enum):
     STOPPED = "stopped"
     UNINSTALLED = "uninstalled"
     CRASHED = "crashed"
+    WAITING = "waiting"
+    DEGRADED = "degraded"
 
 
 class PermissionKind(str, Enum):
@@ -36,6 +38,14 @@ class CapabilitySpec:
     permissions: tuple[str, ...] = ()
     timeout_ms: int = 5000
     side_effects: tuple[str, ...] = ()
+    capability_id: str = ""
+    interface_version: str = "1.0"
+    resource_limits: tuple[tuple[str, Any], ...] = ()
+    error_states: tuple[str, ...] = ("timeout", "denied", "crash", "incompatible")
+    compatible_range: str = ">=1.0,<2.0"
+
+    def resolved_id(self) -> str:
+        return self.capability_id or self.name
 
 
 @dataclass
@@ -75,6 +85,8 @@ class ModuleRecord:
     layout: LayoutRect = field(default_factory=LayoutRect)
     split_from_app: bool = False
     state: dict[str, Any] = field(default_factory=dict)
+    event_subscriptions: list[str] = field(default_factory=list)
+    interface_version: str = "1.0"
 
 
 @dataclass
@@ -94,10 +106,14 @@ class CompositionRecord:
     composition_id: str
     version: str
     members: list[str]
-    edges: list[dict[str, str]]
+    edges: list[dict[str, Any]]
     workspace_id: str
     auth_grants: dict[str, list[str]]
     config: dict[str, Any] = field(default_factory=dict)
+    nested_of: str | None = None
+    child_compositions: list[str] = field(default_factory=list)
+    uec_subject_id: str | None = None
+    ephemeral: dict[str, Any] = field(default_factory=dict)
 
 
 @dataclass

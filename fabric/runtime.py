@@ -9,6 +9,7 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Any, Callable
 
+from .composition import CompositionCoordinator
 from .errors import CompositionError, DependencyError, FabricError, PermissionDenied
 from .identity import IdentityService
 from .manifest import load_json, validate_app_manifest, validate_module_manifest
@@ -28,7 +29,7 @@ Handler = Callable[["FabricRuntime", ModuleRecord, Any], Any]
 
 
 class FabricRuntime:
-    """Application Fabric host runtime for Phase 1 FOUNDATIO.
+    """Application Fabric host runtime (FOUNDATIO + COMPOSITIO).
 
     Isolation is enforced by permission generations + per-module state bags.
     This is not VOS Capability EL0; native integration remains BLOCKED.
@@ -48,6 +49,8 @@ class FabricRuntime:
         self.metrics: list[dict[str, Any]] = []
         self.faults: list[dict[str, Any]] = []
         self._subjects: dict[str, str] = {}
+        self.coordinator = CompositionCoordinator(self)
+        self.resource_leases: dict[str, int] = {}
 
     def _now(self) -> float:
         return time.perf_counter()
@@ -172,6 +175,21 @@ class FabricRuntime:
                 # Allow already running traditional modules; require split for fabric use.
                 pass
         self._detect_cycle(members, edges)
+        for e in edges:
+            if e["from"] in self.modules and e["to"] in self.modules:
+                from .composition import EdgeSpec
+
+                self.coordinator.validate_edge_types(
+                    EdgeSpec(
+                        src=e["from"],
+                        dst=e["to"],
+                        capability=e.get("capability") or e.get("via") or "ingest",
+                        input_type=e.get("input_type"),
+                        output_type=e.get("output_type"),
+                        mode=e.get("mode", "serial"),
+                        condition=e.get("condition"),
+                    )
+                )
         # Composition does NOT inherit all member permissions automatically.
         grants = auth_grants or {}
         for mid, resources in grants.items():
@@ -179,6 +197,7 @@ class FabricRuntime:
             for resource in resources:
                 # Only grant explicitly listed resources; never union all.
                 self.permissions.grant(subject, resource, ["read", "dataflow", "execute"])
+        uec = self.coordinator.mint_uec_subject(composition_id)
         comp = CompositionRecord(
             composition_id=composition_id,
             version="1",
@@ -186,6 +205,7 @@ class FabricRuntime:
             edges=list(edges),
             workspace_id=workspace_id,
             auth_grants={k: list(v) for k, v in grants.items()},
+            uec_subject_id=uec,
         )
         self.compositions[composition_id] = comp
         ws = self.workspaces.get(workspace_id) or WorkspaceRecord(
@@ -196,7 +216,8 @@ class FabricRuntime:
         )
         ws.composition_id = composition_id
         for mid in members:
-            ws.layouts[mid] = self.modules[mid].layout
+            if mid in self.modules:
+                ws.layouts[mid] = self.modules[mid].layout
         self.workspaces[workspace_id] = ws
         self._metric("compose", self._now() - t0, composition_id=composition_id)
         return comp
@@ -241,6 +262,8 @@ class FabricRuntime:
                     "trace": traceback.format_exc(limit=5),
                 }
             )
+            for cid in list(self.compositions):
+                self.coordinator.on_module_crash(cid, module_id)
             raise
         self._metric(
             "invoke",
@@ -283,20 +306,36 @@ class FabricRuntime:
 
     def revoke_module_resource(self, module_id: str, resource: str) -> None:
         self.permissions.revoke(self.subject_of(module_id), resource)
+        for cid, comp in self.compositions.items():
+            if module_id in comp.members:
+                self.coordinator.revoke_invalidates_edges(cid, module_id, resource)
 
     def detach_module(self, composition_id: str, module_id: str) -> ModuleRecord:
-        comp = self.compositions[composition_id]
-        if module_id not in comp.members:
-            raise CompositionError(f"{module_id} not in composition")
-        # State handoff: keep module state; remove edges; no duplicated side effects.
-        comp.members = [m for m in comp.members if m != module_id]
-        comp.edges = [
-            e for e in comp.edges if e["from"] != module_id and e["to"] != module_id
-        ]
+        self.coordinator.apply_mutation(composition_id, remove_members=[module_id])
         mod = self.modules[module_id]
         mod.split_from_app = False
-        mod.lifecycle = Lifecycle.RUNNING
+        if mod.lifecycle not in {Lifecycle.CRASHED, Lifecycle.STOPPED}:
+            mod.lifecycle = Lifecycle.RUNNING
+        self.coordinator.unsubscribe_all(module_id)
         return mod
+
+    def add_module(self, composition_id: str, module_id: str) -> CompositionRecord:
+        t0 = self._now()
+        out = self.coordinator.apply_mutation(composition_id, add_members=[module_id])
+        self._metric("module_add", self._now() - t0, module_id=module_id)
+        return out
+
+    def reconnect(
+        self, composition_id: str, edges: list[dict[str, Any]]
+    ) -> CompositionRecord:
+        return self.coordinator.apply_mutation(composition_id, set_edges=edges)
+
+    def replace_module(
+        self, composition_id: str, old_module_id: str, new_module_id: str
+    ) -> CompositionRecord:
+        return self.coordinator.apply_mutation(
+            composition_id, replace_module=(old_module_id, new_module_id)
+        )
 
     def save_workspace(self, workspace_id: str) -> Path:
         ws = self.workspaces[workspace_id]
@@ -318,6 +357,14 @@ class FabricRuntime:
                 "edges": comp.edges,
                 "auth_grants": comp.auth_grants,
                 "config": comp.config,
+                "nested_of": comp.nested_of,
+                "child_compositions": comp.child_compositions,
+                "uec_subject_id": comp.uec_subject_id,
+                "ephemeral": {
+                    k: v
+                    for k, v in comp.ephemeral.items()
+                    if k != "secrets"
+                },
             },
             "modules": {
                 mid: {
@@ -326,11 +373,27 @@ class FabricRuntime:
                     "state": self.modules[mid].state,
                     "split_from_app": self.modules[mid].split_from_app,
                     "subject_id": self.subject_of(mid),
+                    "event_subscriptions": list(
+                        self.modules[mid].event_subscriptions
+                    ),
+                    "interface_version": self.modules[mid].interface_version,
                 }
                 for mid in (comp.members if comp else [])
+                if mid in self.modules
+            },
+            "derived": {
+                k: {
+                    "artifact_id": v.artifact_id,
+                    "source_resource": v.source_resource,
+                    "producer": v.producer,
+                    "digest": v.digest,
+                    "authorized_readers": sorted(v.authorized_readers),
+                }
+                for k, v in self.coordinator.derived.items()
             },
             "permissions": self.permissions.snapshot(),
             "runtime_tier": "host-bridge",
+            "fabric_phase": "COMPOSITIO",
             "note": "Restore must re-validate current permissions; revoked grants stay revoked.",
         }
         path = self.store.save(f"Workspace-{workspace_id}", payload)
@@ -371,9 +434,14 @@ class FabricRuntime:
             mod.state = dict(info.get("state", {}))
             mod.split_from_app = bool(info.get("split_from_app", False))
             mod.lifecycle = Lifecycle(info.get("lifecycle", "running"))
+            mod.event_subscriptions = list(info.get("event_subscriptions", []))
+            if "interface_version" in info:
+                mod.interface_version = str(info["interface_version"])
             # Rebind subject ids from snapshot if present.
             if "subject_id" in info:
                 self._subjects[mid] = info["subject_id"]
+            for topic in mod.event_subscriptions:
+                self.coordinator.subscribe(mid, topic)
         comp_data = data.get("composition")
         if comp_data:
             comp = CompositionRecord(
@@ -384,8 +452,20 @@ class FabricRuntime:
                 workspace_id=workspace_id,
                 auth_grants=dict(comp_data.get("auth_grants", {})),
                 config=dict(comp_data.get("config", {})),
+                nested_of=comp_data.get("nested_of"),
+                child_compositions=list(comp_data.get("child_compositions", [])),
+                uec_subject_id=comp_data.get("uec_subject_id"),
+                ephemeral=dict(comp_data.get("ephemeral", {})),
             )
             self.compositions[comp.composition_id] = comp
+        for art_id, info in data.get("derived", {}).items():
+            self.coordinator.register_derived(
+                art_id,
+                source_resource=info["source_resource"],
+                producer=info["producer"],
+                digest=info.get("digest"),
+                readers=list(info.get("authorized_readers", [])),
+            )
         ws = WorkspaceRecord(
             workspace_id=workspace_id,
             name=data.get("name", workspace_id),

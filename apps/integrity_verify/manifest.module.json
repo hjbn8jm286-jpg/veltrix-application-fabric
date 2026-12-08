@@ -1,7 +1,8 @@
 {
   "module_id": "mod.integrity.verify",
   "app_id": "app.integrity.verify",
-  "version": "0.1.0",
+  "version": "0.2.0",
+  "interface_version": "1.0",
   "developer": "veltrix.fabric.tests",
   "capabilities": [
     {
@@ -16,7 +17,19 @@
       "timeout_ms": 2000,
       "side_effects": [
         "update_module_state"
-      ]
+      ],
+      "capability_id": "cap.ingest",
+      "interface_version": "1.0",
+      "compatible_range": ">=1.0,<2.0",
+      "error_states": [
+        "timeout",
+        "denied",
+        "crash",
+        "incompatible"
+      ],
+      "resource_limits": {
+        "cpu_ms": 100
+      }
     },
     {
       "name": "verify",
@@ -26,7 +39,19 @@
         "execute"
       ],
       "timeout_ms": 2000,
-      "side_effects": []
+      "side_effects": [],
+      "capability_id": "cap.verify",
+      "interface_version": "1.0",
+      "compatible_range": ">=1.0,<2.0",
+      "error_states": [
+        "timeout",
+        "denied",
+        "crash",
+        "incompatible"
+      ],
+      "resource_limits": {
+        "cpu_ms": 100
+      }
     }
   ],
   "dependencies": [],
@@ -40,5 +65,5 @@
   },
   "state_schema": "ModuleState.v1",
   "composable": true,
-  "signature": "922d1afacf4737d51458d9965339f4110c1d9f78a556484c29086f56e88f05e0"
+  "signature": "59b5b0d248e019961bd5c61b74011f06da347c07770666afe196a0772dfe576f"
 }

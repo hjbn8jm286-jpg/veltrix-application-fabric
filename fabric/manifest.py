@@ -56,6 +56,9 @@ def validate_module_manifest(
     for c in caps_raw:
         if not isinstance(c, dict) or "name" not in c:
             raise ManifestError("invalid capability entry")
+        limits = c.get("resource_limits") or {}
+        if not isinstance(limits, dict):
+            raise ManifestError("capability.resource_limits must be object")
         caps.append(
             CapabilitySpec(
                 name=str(c["name"]),
@@ -64,6 +67,14 @@ def validate_module_manifest(
                 permissions=tuple(c.get("permissions", [])),
                 timeout_ms=int(c.get("timeout_ms", 5000)),
                 side_effects=tuple(c.get("side_effects", [])),
+                capability_id=str(c.get("capability_id") or c["name"]),
+                interface_version=str(c.get("interface_version", "1.0")),
+                resource_limits=tuple(sorted(limits.items())),
+                error_states=tuple(
+                    c.get("error_states")
+                    or ("timeout", "denied", "crash", "incompatible")
+                ),
+                compatible_range=str(c.get("compatible_range", ">=1.0,<2.0")),
             )
         )
     if verify_sig:
@@ -85,6 +96,7 @@ def validate_module_manifest(
         resource_limits=dict(data.get("resource_limits", {})),
         state_schema=str(data.get("state_schema", "ModuleState.v1")),
         composable=bool(data.get("composable", True)),
+        interface_version=str(data.get("interface_version", "1.0")),
     )
 
 

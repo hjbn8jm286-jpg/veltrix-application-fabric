@@ -1,0 +1,276 @@
+{
+  "suite": "compositio-20-step",
+  "runtime_tier": "host-bridge",
+  "native_el0": "BLOCKED",
+  "production_clearance": false,
+  "live_market": 0,
+  "version": "COMPOSITIO 0.2.0",
+  "steps": [
+    {
+      "step": 1,
+      "ok": true
+    },
+    {
+      "step": 2,
+      "ok": true,
+      "order": [
+        "mod.text.browse",
+        "mod.integrity.verify",
+        "mod.report.builder"
+      ]
+    },
+    {
+      "step": 3,
+      "ok": true,
+      "digest": "d9598bef8592c91b4320c175834fbae2c683221e25c3bc5c27c0aa231d54b335",
+      "report_digest": "b8fb83c0fcfa6df315ecfae51926de249ffbaa427c73f320b2fff0b1aa023af5"
+    },
+    {
+      "step": 4,
+      "ok": true
+    },
+    {
+      "step": 5,
+      "ok": true,
+      "edges": []
+    },
+    {
+      "step": 6,
+      "ok": true
+    },
+    {
+      "step": 7,
+      "ok": true,
+      "rejected": "mod.incompatible.v2"
+    },
+    {
+      "step": 8,
+      "ok": true
+    },
+    {
+      "step": 9,
+      "ok": true
+    },
+    {
+      "step": 10,
+      "ok": true
+    },
+    {
+      "step": 11,
+      "ok": true
+    },
+    {
+      "step": 12,
+      "ok": true,
+      "artifact_id": "report:b8fb83c0fcfa6df3"
+    },
+    {
+      "step": 13,
+      "ok": true
+    },
+    {
+      "step": 14,
+      "ok": true
+    },
+    {
+      "step": 15,
+      "ok": true,
+      "path": "/var/folders/p0/4mydp2x97t904qgfrpg4s3y00000gn/T/fabric-compositio-q7f95z1x/runtime/prisma/Workspace-ws.compositio.main.prisma"
+    },
+    {
+      "step": 16,
+      "ok": true
+    },
+    {
+      "step": 17,
+      "ok": true,
+      "layout_w": 300.0
+    },
+    {
+      "step": 18,
+      "ok": true,
+      "revoked_stays_revoked": true
+    },
+    {
+      "step": 19,
+      "ok": true
+    },
+    {
+      "step": 20,
+      "ok": true,
+      "rss0": 18350080,
+      "rss1": 18710528
+    }
+  ],
+  "metrics": [
+    {
+      "name": "module_install",
+      "ms": 0.071,
+      "module_id": "mod.text.browse"
+    },
+    {
+      "name": "module_install",
+      "ms": 0.058,
+      "module_id": "mod.integrity.verify"
+    },
+    {
+      "name": "module_install",
+      "ms": 0.047,
+      "module_id": "mod.report.builder"
+    },
+    {
+      "name": "layout_update",
+      "ms": 0.0,
+      "module_id": "mod.text.browse"
+    },
+    {
+      "name": "layout_update",
+      "ms": 0.0,
+      "module_id": "mod.integrity.verify"
+    },
+    {
+      "name": "layout_update",
+      "ms": 0.0,
+      "module_id": "mod.report.builder"
+    },
+    {
+      "name": "compose",
+      "ms": 0.037,
+      "composition_id": "comp.compositio.main"
+    },
+    {
+      "name": "invoke",
+      "ms": 0.054,
+      "module_id": "mod.text.browse",
+      "capability": "browse"
+    },
+    {
+      "name": "invoke",
+      "ms": 0.021,
+      "module_id": "mod.integrity.verify",
+      "capability": "ingest"
+    },
+    {
+      "name": "invoke",
+      "ms": 0.013,
+      "module_id": "mod.report.builder",
+      "capability": "build"
+    },
+    {
+      "name": "module_add",
+      "ms": 0.016,
+      "module_id": "mod.integrity.verify"
+    },
+    {
+      "name": "invoke",
+      "ms": 0.054,
+      "module_id": "mod.text.browse",
+      "capability": "browse"
+    },
+    {
+      "name": "invoke",
+      "ms": 0.02,
+      "module_id": "mod.integrity.verify",
+      "capability": "ingest"
+    },
+    {
+      "name": "invoke",
+      "ms": 0.011,
+      "module_id": "mod.report.builder",
+      "capability": "build"
+    },
+    {
+      "name": "module_install",
+      "ms": 0.053,
+      "module_id": "mod.incompatible.v2"
+    },
+    {
+      "name": "compose",
+      "ms": 0.01,
+      "composition_id": "comp.compositio.child"
+    },
+    {
+      "name": "invoke",
+      "ms": 0.052,
+      "module_id": "mod.text.browse",
+      "capability": "browse"
+    },
+    {
+      "name": "compose_mutate",
+      "ms": 0.028,
+      "composition_id": "comp.compositio.main"
+    },
+    {
+      "name": "compose_mutate",
+      "ms": 0.015,
+      "composition_id": "comp.compositio.main"
+    },
+    {
+      "name": "compose_mutate",
+      "ms": 0.032,
+      "composition_id": "comp.compositio.main"
+    },
+    {
+      "name": "compose_mutate_fail",
+      "ms": 0.031,
+      "composition_id": "comp.compositio.main"
+    },
+    {
+      "name": "compose_mutate_fail",
+      "ms": 0.037,
+      "composition_id": "comp.compositio.main"
+    },
+    {
+      "name": "compose_mutate",
+      "ms": 0.047,
+      "composition_id": "comp.compositio.main"
+    },
+    {
+      "name": "module_install",
+      "ms": 0.071,
+      "module_id": "mod.text.browse"
+    },
+    {
+      "name": "module_install",
+      "ms": 0.069,
+      "module_id": "mod.integrity.verify"
+    },
+    {
+      "name": "module_install",
+      "ms": 0.054,
+      "module_id": "mod.report.builder"
+    }
+  ],
+  "prisma": {
+    "status": {
+      "host_json_candidates": "PASS",
+      "prisma_sovereign_import": "PARTIAL",
+      "native_el0": "BLOCKED",
+      "notes": [
+        "Fabric persists Composition/Workspace/ModuleState as host *.prisma JSON.",
+        "No prisma-core source is copied into this repository.",
+        "SOVEREIGN create/grant/revoke/restore not invoked in COMPOSITIO 0.2.0 host suite.",
+        "Native Prisma EL0 remains BLOCKED (disk + active soak/QEMU)."
+      ]
+    },
+    "trees": [
+      {
+        "path": "/Users/dangzihao/Veltrix-Prisma/prisma-core",
+        "exists": true,
+        "lib_rs": true
+      },
+      {
+        "path": "/Users/dangzihao/Veltrix-Universalis/prisma-core",
+        "exists": true,
+        "lib_rs": true
+      }
+    ],
+    "objects_supported_host": [
+      "Composition.prisma",
+      "Workspace.prisma",
+      "ModuleState.prisma"
+    ],
+    "sovereign_api": "NOT_WIRED"
+  },
+  "pass": true
+}

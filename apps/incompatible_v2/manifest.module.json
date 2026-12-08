@@ -1,0 +1,43 @@
+{
+  "module_id": "mod.incompatible.v2",
+  "app_id": "app.incompatible.v2",
+  "version": "2.0.0",
+  "interface_version": "2.0",
+  "developer": "veltrix.fabric.tests",
+  "capabilities": [
+    {
+      "name": "ingest",
+      "input_type": "VerifyRequest",
+      "output_type": "VerifyResult",
+      "permissions": [
+        "read",
+        "execute"
+      ],
+      "timeout_ms": 2000,
+      "side_effects": [],
+      "interface_version": "2.0",
+      "compatible_range": ">=2.0,<3.0",
+      "capability_id": "cap.ingest",
+      "error_states": [
+        "timeout",
+        "denied",
+        "crash",
+        "incompatible"
+      ],
+      "resource_limits": {
+        "cpu_ms": 100
+      }
+    }
+  ],
+  "dependencies": [],
+  "permissions_required": [
+    "read",
+    "execute"
+  ],
+  "resource_limits": {
+    "cpu_ms": 100
+  },
+  "state_schema": "ModuleState.v1",
+  "composable": true,
+  "signature": "3ed8d17ea4cb3bc8b57beaa7e2bfb09b8f34bb62ffe37a2cb013d5be69c22952"
+}

@@ -1,12 +1,12 @@
 {
   "app_id": "app.integrity.verify",
   "name": "Integrity Verify",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "developer": "veltrix.fabric.tests",
-  "signature": "c2a5531471caecb242746a14aa4d2d25ebfee53e3b54eee05bf6597e5921b0ae",
   "modules": [
     "mod.integrity.verify"
   ],
+  "signature": "7047ef16f166cdc5a3f4f10b7df1663b12e3d97066ebe59c278e3b160ad51612",
   "traditional_window_ok": true,
   "decomposable": true
 }

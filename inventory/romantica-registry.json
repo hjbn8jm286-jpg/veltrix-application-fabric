@@ -1,0 +1,443 @@
+{
+  "schema_version": "veltrix-manifest-v1",
+  "ecosystems": {
+    "logos": {
+      "name": "VELTRIX LOGOS",
+      "cn_name": "理性文明",
+      "tagline": "技术、创造、计算、组织与数字世界建设"
+    },
+    "romantica": {
+      "name": "VELTRIX ROMANTICA",
+      "cn_name": "浪漫文明",
+      "tagline": "思想、生命、艺术、记忆、情感与人文创造"
+    }
+  },
+  "apps": [
+    {
+      "id": "genesis",
+      "name": "Genesis",
+      "cn_name": "创世",
+      "ecosystem": "logos",
+      "phase": "R3",
+      "version": "0.3.0",
+      "runtime": "host-bridge",
+      "status": "live",
+      "summary": "数字组织与世界管理：私人组织/AI公司/研究机构/项目团队/实验世界；成员、职责、资源预算与历史记录；接入 Mind/V-Lens/V-Task/V-Memory/V-Audit。",
+      "permissions": [
+        "agent.invoke",
+        "event.publish",
+        "ipc.call",
+        "memory.read",
+        "memory.write",
+        "task.manage"
+      ],
+      "icon": "M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5Z",
+      "universe": {
+        "x": 16,
+        "y": 22
+      }
+    },
+    {
+      "id": "mind",
+      "name": "Mind",
+      "cn_name": "智慧",
+      "ecosystem": "logos",
+      "phase": "R3",
+      "version": "0.3.0",
+      "runtime": "host-bridge",
+      "status": "live",
+      "linked_target": "veltrix_bridge",
+      "summary": "智能体工作台：创建注册、供应商、职责权限、独立记忆、工具声明、Token/算力统计、本地优先、暂停/隔离/人工接管（遵守 ECONOMY）。",
+      "permissions": [
+        "agent.invoke",
+        "event.publish",
+        "memory.read",
+        "memory.write",
+        "task.manage"
+      ],
+      "icon": "M12 3a6 6 0 0 1 6 6c0 2.5-1.5 4.2-3 5.5V17H9v-2.5C7.5 13.2 6 11.5 6 9a6 6 0 0 1 6-6zm-3 16h6m-5 2h4",
+      "universe": {
+        "x": 28,
+        "y": 18
+      }
+    },
+    {
+      "id": "atlas",
+      "name": "Atlas",
+      "cn_name": "世界",
+      "ecosystem": "logos",
+      "phase": "R4",
+      "version": "0.1.0-plan",
+      "runtime": "host-bridge",
+      "status": "planned",
+      "summary": "可交互全球信息空间：地图、科学、文化、经济与环境数据（所有外部信息须标来源与更新时间）。",
+      "permissions": [
+        "memory.read",
+        "network.external"
+      ],
+      "icon": "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 0c3 3 3 17 0 20m0-20c-3 3-3 17 0 20M2 12h20",
+      "universe": {
+        "x": 12,
+        "y": 42
+      }
+    },
+    {
+      "id": "chronos",
+      "name": "Chronos",
+      "cn_name": "时间",
+      "ecosystem": "logos",
+      "phase": "R4",
+      "version": "0.1.0-plan",
+      "runtime": "host-bridge",
+      "status": "planned",
+      "summary": "统一时间轴：个人知识、项目演进、重要决定与版本回溯。",
+      "permissions": [
+        "memory.read",
+        "task.manage"
+      ],
+      "icon": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 4v5l3.5 2",
+      "universe": {
+        "x": 24,
+        "y": 38
+      }
+    },
+    {
+      "id": "forge",
+      "name": "Forge",
+      "cn_name": "锻造",
+      "ecosystem": "logos",
+      "phase": "R3",
+      "version": "0.3.0",
+      "runtime": "host-bridge",
+      "status": "live",
+      "summary": "沙箱化软件创造工作台：需求→项目→构建→测试→V-Package 打包；严禁越权修改宿主机或其他项目。",
+      "permissions": [
+        "agent.invoke",
+        "drive.read",
+        "drive.write",
+        "memory.read",
+        "memory.write",
+        "task.manage"
+      ],
+      "icon": "M4 17l6-6m-2-5l8 8-3 3-8-8 3-3zm7 7l5 5",
+      "universe": {
+        "x": 36,
+        "y": 32
+      }
+    },
+    {
+      "id": "nexus",
+      "name": "Nexus",
+      "cn_name": "联结",
+      "ecosystem": "logos",
+      "phase": "R3",
+      "version": "0.3.0",
+      "runtime": "host-bridge",
+      "status": "live",
+      "linked_target": "veltrix_federation",
+      "summary": "计算联邦：节点发现、资源监测、配额、跨系统任务调度与审计（实验性联邦，非生产安全网络）。",
+      "permissions": [
+        "event.publish",
+        "ipc.call",
+        "memory.read",
+        "task.manage"
+      ],
+      "icon": "M6 6a2.5 2.5 0 1 0 0 .01M18 6a2.5 2.5 0 1 0 0 .01M12 18a2.5 2.5 0 1 0 0 .01M8 7l8 0M7.2 8.2L11 16M16.8 8.2L13 16",
+      "universe": {
+        "x": 18,
+        "y": 58
+      }
+    },
+    {
+      "id": "life",
+      "name": "Life",
+      "cn_name": "生命",
+      "ecosystem": "logos",
+      "phase": "R4",
+      "version": "0.1.0-plan",
+      "runtime": "host-bridge",
+      "status": "planned",
+      "summary": "连接现实世界的机器人、无人机、智能服装、传感器与公益设施（须独立安全授权控制）。",
+      "permissions": [
+        "device.control",
+        "event.publish"
+      ],
+      "icon": "M3 12h4l2.5-6 4 12 2.5-6H21",
+      "universe": {
+        "x": 30,
+        "y": 54
+      }
+    },
+    {
+      "id": "realm",
+      "name": "Realm",
+      "cn_name": "领域",
+      "ecosystem": "logos",
+      "phase": "R4",
+      "version": "0.1.0-plan",
+      "runtime": "host-bridge",
+      "status": "planned",
+      "summary": "独立数字实验沙箱：多智能体、组织、经济与虚拟社会模拟（模拟结果不得视作现实事实）。",
+      "permissions": [
+        "memory.read",
+        "memory.write",
+        "agent.invoke"
+      ],
+      "icon": "M12 3l9 5-9 5-9-5 9-5zm-9 9l9 5 9-5m-9 4l9-5",
+      "universe": {
+        "x": 14,
+        "y": 74
+      }
+    },
+    {
+      "id": "sovereign",
+      "name": "Sovereign",
+      "cn_name": "主权",
+      "ecosystem": "logos",
+      "phase": "R4",
+      "version": "0.1.0-link",
+      "runtime": "host-bridge",
+      "status": "linked",
+      "linked_target": "veltrix_federation",
+      "summary": "统一身份 V-ID、V-Vault 加密保险库、权限矩阵与 SHA-256 哈希链审计（已对接内核 SDK 基础能力）。",
+      "permissions": [
+        "vault.use",
+        "memory.read"
+      ],
+      "icon": "M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3zm0 5v5m0 3h.01",
+      "universe": {
+        "x": 28,
+        "y": 72
+      }
+    },
+    {
+      "id": "elysium",
+      "name": "Elysium",
+      "cn_name": "理想之境",
+      "ecosystem": "romantica",
+      "phase": "R2",
+      "version": "0.2.0",
+      "runtime": "host-bridge",
+      "status": "live",
+      "summary": "自由布置个人精神空间：思想卡片、文字、艺术、图片、音乐灵感与自由连线，支持导出。",
+      "permissions": [
+        "memory.read",
+        "memory.write",
+        "drive.read",
+        "drive.write",
+        "event.publish"
+      ],
+      "icon": "M12 3l2.2 5.4L20 9.2l-4.4 3.8 1.3 5.8L12 15.8 7.1 18.8l1.3-5.8L4 9.2l5.8-.8Z",
+      "universe": {
+        "x": 62,
+        "y": 24
+      }
+    },
+    {
+      "id": "alexandria",
+      "name": "Alexandria",
+      "cn_name": "亚历山大图书馆",
+      "ecosystem": "romantica",
+      "phase": "R2",
+      "version": "0.2.0",
+      "runtime": "host-bridge",
+      "status": "live",
+      "summary": "个人文明知识图书馆：书籍导入、全文检索、段落原文定位、阅读批注、真实星图关联与忠实原文的 AI 学术辅助。",
+      "permissions": [
+        "memory.read",
+        "memory.write",
+        "drive.read",
+        "drive.write",
+        "agent.invoke",
+        "event.publish"
+      ],
+      "icon": "M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22V5.5zm16 0A2.5 2.5 0 0 0 17.5 3H12v17h5.5a2.5 2.5 0 0 1 2.5 2V5.5z",
+      "universe": {
+        "x": 76,
+        "y": 20
+      }
+    },
+    {
+      "id": "eternity",
+      "name": "Eternity",
+      "cn_name": "永恒",
+      "ecosystem": "romantica",
+      "phase": "R2",
+      "version": "0.2.0",
+      "runtime": "host-bridge",
+      "status": "live",
+      "summary": "个人生命档案与数字纪念馆：传记、回忆、信件、纪念日、友情与时间胶囊；默认私密，支持 V-Vault 加密、导出与永久删除。",
+      "permissions": [
+        "memory.read",
+        "memory.write",
+        "vault.use",
+        "drive.read",
+        "drive.write",
+        "event.publish"
+      ],
+      "icon": "M7 3h10M7 21h10M8 3v4a4 4 0 0 0 8 0V3M8 21v-4a4 4 0 0 1 8 0v4",
+      "universe": {
+        "x": 86,
+        "y": 38
+      }
+    },
+    {
+      "id": "agora",
+      "name": "Agora",
+      "cn_name": "思想广场",
+      "ecosystem": "romantica",
+      "phase": "R2",
+      "version": "0.2.0",
+      "runtime": "host-bridge",
+      "status": "live",
+      "summary": "哲学与思想讨论空间：多立场 AI 辩论与质询、人类随时主持/介入/结束，严格区分真实文献引用、历史观点与 AI 模拟推演。",
+      "permissions": [
+        "memory.read",
+        "memory.write",
+        "agent.invoke",
+        "event.publish"
+      ],
+      "icon": "M3 9l9-5 9 5M5 9v9m5-9v9m4-9v9m5-9v9M3 18h18M2 21h20",
+      "universe": {
+        "x": 68,
+        "y": 44
+      }
+    },
+    {
+      "id": "serenity",
+      "name": "Serenity",
+      "cn_name": "寂静",
+      "ecosystem": "romantica",
+      "phase": "R2",
+      "version": "0.2.0",
+      "runtime": "host-bridge",
+      "status": "live",
+      "summary": "纯净数字精神空间：静坐计时、自然环境声景、深度阅读、安静思索记录与系统寂静模式；零广告、零打卡压力。",
+      "permissions": [
+        "memory.read",
+        "memory.write",
+        "event.publish"
+      ],
+      "icon": "M12 4c4 4 6 7 6 10a6 6 0 1 1-12 0c0-3 2-6 6-10zm0 5v9",
+      "universe": {
+        "x": 78,
+        "y": 58
+      }
+    },
+    {
+      "id": "aurum-iv",
+      "name": "AURUM IV",
+      "cn_name": "AURUM IV",
+      "ecosystem": "romantica",
+      "phase": "R1-R4",
+      "version": "0.1.0-alpha",
+      "runtime": "host-bridge",
+      "status": "linked",
+      "release_stage": "alpha",
+      "summary": "严格单对单端到端加密私人通信（独立工程 AURUM-IV）。Shell 仅提供隔离入口；私人聊天/密钥永不进入共享记忆或 AI 上下文。内部实验，production_clearance=false。",
+      "permissions": [
+        "vault.use",
+        "drive.read",
+        "drive.write",
+        "event.publish"
+      ],
+      "icon": "M7.5 12l1.8-2.6 1.2 2.6-1.2 2.6zM16.5 12l-1.8-2.6-1.2 2.6 1.2 2.6zM12 7.5l1 2-1 2-1-2zM12 16.5l1-2-1-2-1 2zM3 12h18",
+      "universe": {
+        "x": 60,
+        "y": 64
+      },
+      "linked_target": "aurum_iv"
+    },
+    {
+      "id": "mercy",
+      "name": "Mercy",
+      "cn_name": "慈悲",
+      "ecosystem": "romantica",
+      "phase": "R4",
+      "version": "0.1.0-plan",
+      "runtime": "host-bridge",
+      "status": "planned",
+      "summary": "生命关怀与公益管理：流浪动物救助、志愿协作与公益设施监测（独立安全机制，严禁 AI 绕过安全控制）。",
+      "permissions": [
+        "memory.read",
+        "memory.write",
+        "device.control",
+        "event.publish"
+      ],
+      "icon": "M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z",
+      "universe": {
+        "x": 88,
+        "y": 64
+      }
+    },
+    {
+      "id": "dreamscape",
+      "name": "Dreamscape",
+      "cn_name": "梦境",
+      "ecosystem": "romantica",
+      "phase": "R4",
+      "version": "0.1.0-plan",
+      "runtime": "host-bridge",
+      "status": "planned",
+      "summary": "数字世界创造平台：虚构城市、建筑、自然环境与文明二维/三维编辑器。",
+      "permissions": [
+        "memory.read",
+        "memory.write",
+        "drive.read",
+        "drive.write"
+      ],
+      "icon": "M3 17l5-7 4 5 3-4 6 6H3zm13-9a2 2 0 1 0 0-4 2 2 0 0 0 0 4z",
+      "universe": {
+        "x": 66,
+        "y": 78
+      }
+    },
+    {
+      "id": "orpheus",
+      "name": "Orpheus",
+      "cn_name": "诗与歌",
+      "ecosystem": "romantica",
+      "phase": "R4",
+      "version": "0.1.0-plan",
+      "runtime": "host-bridge",
+      "status": "planned",
+      "summary": "原创艺术创作平台：诗歌、文学、音乐、朗诵、原创录音与多版本展馆。",
+      "permissions": [
+        "memory.read",
+        "memory.write",
+        "drive.read",
+        "drive.write"
+      ],
+      "icon": "M9 18V6l11-2v12M9 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zm11-2a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z",
+      "universe": {
+        "x": 79,
+        "y": 78
+      }
+    },
+    {
+      "id": "v-lens",
+      "name": "V-Lens",
+      "cn_name": "圆桌",
+      "ecosystem": "romantica",
+      "phase": "R3",
+      "version": "0.3.0",
+      "runtime": "host-bridge",
+      "status": "live",
+      "linked_target": "vlens",
+      "summary": "复用 ScreenLens Genesis：独立 Agent 会议→决议→人工审批→V-Task 执行→结果回写与全链路审计（禁止单模型角色扮演冒充）。",
+      "permissions": [
+        "agent.invoke",
+        "event.publish",
+        "ipc.call",
+        "memory.read",
+        "memory.write",
+        "task.manage"
+      ],
+      "icon": "M12 5a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm0 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm-8 4H2m20 0h-2M12 2v2m0 16v2",
+      "universe": {
+        "x": 50,
+        "y": 50
+      }
+    }
+  ]
+}

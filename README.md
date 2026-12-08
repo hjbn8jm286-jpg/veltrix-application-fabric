@@ -1,30 +1,25 @@
-# Application Fabric — FOUNDATIO 0.1.0
+# Application Fabric — COMPOSITIO 0.2.0
 
-Veltrix OS 可组合应用体系 · Phase 0 FUNDAMENTUM + Phase 1 FOUNDATIO 宿主候选。
+Veltrix OS 可组合应用体系 · Phase 2 动态组合（继承 FOUNDATIO 0.1.0 @ `ce33395`）。
 
 | 字段 | 值 |
 | --- | --- |
 | Worktree | `~/Veltrix-Application-Fabric` |
-| Branch | `application-fabric-foundatio` |
+| Branch | `application-fabric-compositio` |
 | Runtime tier | `host-bridge` |
-| Native EL0 / QEMU | `BLOCKED`（磁盘约 12Gi、多路 QEMU 与 V-Mail soak 运行中，本轮未启动） |
+| Native EL0 / QEMU | `BLOCKED` |
 | production_clearance | `false` |
 | live_market | `0` |
 
-## 本轮范围
-
-- 历史需求追溯与 SDK 兼容矩阵（只读盘点，不虚构缺失规格）
-- 宿主运行时：Manifest / 权限世代 / 组合 / 布局 / Prisma-like 状态 / 真实数据流
-- 两个独立测试应用：Text Browse、Integrity Verify
-- 13 步真实验收 + 恶意 Manifest / 循环依赖 / 崩溃隔离对抗
-
-## 快速验收
+## 验收
 
 ```bash
 cd ~/Veltrix-Application-Fabric
-PYTHONDONTWRITEBYTECODE=1 python3 scripts/run_foundatio.py
+PYTHONDONTWRITEBYTECODE=1 python3 scripts/run_compositio.py
 ```
+
+同时回归 FOUNDATIO 5/5 与 COMPOSITIO 20 步 E2E。
 
 ## 红线
 
-不修改 MedCore / Puritas / 其他 Agent 树；不干扰 VTX/V-Mail soak；不擅自合流 VOS 主线；不公网部署。
+不修改 MedCore / 主线 ABI；不干扰 V-Mail soak / 既有 QEMU；不提前研发备案应用；不伪造 Native。
