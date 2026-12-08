@@ -1,21 +1,27 @@
-# INTEGRATION STANDBY — Application Fabric NATIVITAS
+# INTEGRATION STANDBY — COMPOSITIO EXIT
 
 Entered: 2026-12-08  
-Authority: formal accept Phase 3A; stop host-side development; await CONVERGENTIA.
+Authority: Host MAXIMA research closed; await VERITAS + CONVERGENTIA Native delivery.
 
-## Evidence (independent)
+Supersedes prior NATIVITAS integration-standby framing for day-to-day ops.
+Formal exit record: `docs/COMPOSITIO-EXIT.md`.
+
+## Evidence (independent — preserve all)
 
 | Layer | Commit | Role |
 | --- | --- | --- |
-| Code freeze | `8436060` | Phase 3A acceptance evidence |
-| Docs stamp | `abf717a` | Freeze-hash stamp only |
-| Readiness docs | `2a5116b` | Native dependency/resource/3B gate docs |
+| SECURITY-BLOCKLIST | `8436060` | Phase 3A freeze |
+| MAXIMA harden | `a081fd9` | portable security fixes |
+| NEXUS PROBATIO | `e98fd54` | dual-plane / AF-SEC evidence |
+| ADVERSARIA + VERITAS object | `756095a` | independent review baseline (**do not auto-replace**) |
+| UNIVERSALIS research tip | `3c5cfc7` | dynamic composition protocol research |
 
-Hub: `#274` / `#275` (handoff basis) · standby handoff `#278` · memory `44303b8fd6631d89`.
+Hub: `#274` (native deps) · VERITAS `#373` / `#374` · exit memory (this stamp).
 
 ## Flags
 
 ```
+baseline_elevated=false
 phase3a_pass=true
 phase3b=BLOCKED
 native_vipc=UNVERIFIED
@@ -26,12 +32,15 @@ live_market=0
 
 ## Stopped
 
-Product Host feature expansion · repeated resource probes · FEDERATIO · Native clones · QEMU/V-Mail soak interference · MedCore edits · unauthorized merges.
+MAXIMA V · FEDERATIO · Host product feature expansion · Native clones · soak interference · MedCore · unauthorized merges · treating EC registry as baseline promotion.
 
-## MAXIMA exception (authorized under §七)
+## MAXIMA deep research — CLOSED
 
-While Native remains BLOCKED: portable-core formal invariants, property/adversarial tests, authority-scheme competition, and static security hardening are **in scope**. Must not fake Native PASS or expand paid/hardware resources.
+No MAXIMA V. Further Host research waves are out of scope unless founder re-authorizes.
 
-## Resume only when CONVERGENTIA delivers
+## Resume only when
 
-Fixed native candidate · V-IPC+Capability · Prisma native service · desktop/window · ABI rules · independent test env + disk — then re-verify hashes and run Phase 3B Chapter 22.
+1. VERITAS (+ founder) completes formal review of `756095a` if elevating security baseline; **and/or**  
+2. CONVERGENTIA delivers `#274` Native stack (V-IPC, Capability, Prisma native auth, desktop/window, module/pkg, Guest resources, durable storage / `REQ-VOS-STORAGE-DURABILITY-001`).
+
+Then re-verify hashes and run Phase 3B Chapter 22 (21 steps) without Host impersonation of Native.

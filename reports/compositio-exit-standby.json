@@ -1,0 +1,36 @@
+{
+  "program": "COMPOSITIO-EXIT",
+  "mode": "STANDBY",
+  "branch": "application-fabric-maxima-universalis",
+  "accepted_tip": "3c5cfc7",
+  "security_review_object": "756095a",
+  "preserved": {
+    "blocklist": "8436060",
+    "maxima_harden": "a081fd9",
+    "probatio": "e98fd54",
+    "adversaria": "756095a",
+    "universalis": "3c5cfc7"
+  },
+  "dev_acceptance": "59/59",
+  "hub": {
+    "veritas": [373, 374],
+    "native_deps": 274,
+    "storage_durability_coord": "REQ-VOS-STORAGE-DURABILITY-001"
+  },
+  "baseline_elevated": false,
+  "phase3a_pass": true,
+  "phase3b": "BLOCKED",
+  "native_vipc": "UNVERIFIED",
+  "nativitas_complete": false,
+  "production_clearance": false,
+  "live_market": 0,
+  "maxima_v": "NOT_STARTED",
+  "federatio": "NOT_STARTED",
+  "allowed": [
+    "security_defect_fix",
+    "veritas_review",
+    "compat_verification",
+    "native_dependency_handoff"
+  ],
+  "ts": "2026-12-08T22:01:00+0800"
+}
