@@ -2,9 +2,12 @@
 
 | Fault | Result |
 | --- | --- |
-| Missing MAC on restore | StateError deny |
-| Prisma plane None | decide deny `prisma_unconfirmed` |
-| Module crash | COMPOSITIO isolation retained |
-| Dual-plane Host⊕Prisma disagree | deny |
+| Cross-composition shared invoke | IsolationError |
+| Expired / wrong-composition capability | verify False |
+| Async after revoke / gen bump | empty delivery |
+| Cache after revoke_prefix | PermissionError |
+| Resource allocate overrun | AssertionError |
+| Worker/participant mismatch | HarnessError |
+| Prisma unconfirmed (PROBATIO) | decide deny |
 
-Disk-full / live Prisma service down: **not injected this round** (resource/soak red lines). Documented as residual.
+Live disk-full / foreign QEMU: not injected (red lines).

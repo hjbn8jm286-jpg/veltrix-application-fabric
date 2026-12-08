@@ -1,0 +1,27 @@
+{
+  "program": "COMPOSITIO-ADVERSARIA",
+  "branch": "application-fabric-maxima-adversaria",
+  "base_probatio": "e98fd54",
+  "base_maxima": "a081fd9",
+  "nativitas_3a_freeze": "8436060",
+  "security_blocklist": [
+    "8436060"
+  ],
+  "counts": {
+    "foundatio": 5,
+    "compositio": 3,
+    "nativitas_3a": 6,
+    "maxima": 7,
+    "probatio": 14,
+    "adversaria": 12,
+    "total_unit": 47
+  },
+  "phase3a_pass": true,
+  "phase3b": "BLOCKED",
+  "native_vipc": "UNVERIFIED",
+  "nativitas_complete": false,
+  "production_clearance": false,
+  "live_market": 0,
+  "baseline_elevated": false,
+  "ts": "2026-12-08T21:24:13+0800"
+}

@@ -1,29 +1,20 @@
-# VERITAS-HANDOFF — NEXUS PROBATIO / MAXIMA II
+# VERITAS-HANDOFF — COMPOSITIO ADVERSARIA
 
 | Field | Value |
 | --- | --- |
-| Branch | `application-fabric-maxima-probatio` |
+| Branch | `application-fabric-maxima-adversaria` |
+| PROBATIO | `e98fd54` (preserve) |
 | MAXIMA harden | `a081fd9` |
-| NATIVITAS 3A freeze | `8436060` — **security blocklisted for production** |
-| Hub (MAXIMA) | memory `f8e7231097164df1` · `#328`/`#329` |
-| Hub (native deps) | `#274` retained |
-| Dev ≠ VERITAS | **true** |
+| 3A freeze | `8436060` **SECURITY-BLOCKLIST** |
+| Hub | `#274` retained · PROBATIO `#340/#341` · memory `ac5d3f5e7cadac7d` |
+| Baseline elevation | **not authorized** |
 
-## Ask of VERITAS
+## Packet for VERITAS
 
-1. Review AF-SEC-01..05 fix adequacy vs dual-plane model.  
-2. Do **not** treat `8436060` as security baseline.  
-3. Independent acceptance required before any production_clearance change.  
-4. Prisma pin remains 57c5aa9; b7fd29c study-only.
+1. Impact of `8436060` AF-SEC-01..05  
+2. Fixes in `a081fd9`  
+3. Formal PROBATIO `e98fd54`  
+4. ADVERSARIA shared/recursive/malicious/async/mutation results  
+5. Model limits + harness history (Barrier mismatch)
 
-## Reproduce
-
-```bash
-cd ~/Veltrix-Application-Fabric
-git checkout application-fabric-maxima-probatio
-python3 -m unittest discover -s tests -p 'test_probatio*.py' -v
-python3 -m unittest discover -s tests -p 'test_maxima*.py' -v
-python3 scripts/run_nativitas.py
-```
-
-Founder approval required to update formal baseline.
+Dev-side ≠ independent acceptance. Founder approval required for any baseline change.
