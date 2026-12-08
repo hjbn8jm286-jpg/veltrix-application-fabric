@@ -345,20 +345,22 @@ class CompositionCoordinator:
         if art is None:
             raise PermissionDenied(f"unknown derived artifact {artifact_id}")
         subject = self.rt.subject_of(module_id)
-        # Must have explicit reader membership AND live grant on source or artifact.
+        # Must have explicit reader membership.
         if subject not in art.authorized_readers and module_id not in art.authorized_readers:
             raise PermissionDenied(f"{module_id} not authorized for derived {artifact_id}")
-        # Source revoke invalidates future derived access.
+        # Scheme C join (half): live source grant is mandatory.
+        # derived:* alone must NOT authorize after source revoke (info-flow).
         ok_source = self.rt.permissions.check(
             subject, art.source_resource, PermissionKind.READ, raise_on_deny=False
         )
-        ok_art = self.rt.permissions.check(
+        if not ok_source:
+            raise PermissionDenied(
+                f"derived access denied after source revoke for {module_id}/{artifact_id}"
+            )
+        # Optional plane: artifact grant when present strengthens, but source is required.
+        _ = self.rt.permissions.check(
             subject, f"derived:{artifact_id}", PermissionKind.READ, raise_on_deny=False
         )
-        if not (ok_source or ok_art):
-            raise PermissionDenied(
-                f"derived access denied after revoke for {module_id}/{artifact_id}"
-            )
 
     def revoke_invalidates_edges(self, composition_id: str, module_id: str, resource: str) -> None:
         comp = self.rt.compositions[composition_id]

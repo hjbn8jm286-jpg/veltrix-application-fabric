@@ -13,7 +13,7 @@ from .composition import CompositionCoordinator
 from .errors import CompositionError, DependencyError, FabricError, PermissionDenied
 from .identity import IdentityService
 from .manifest import load_json, validate_app_manifest, validate_module_manifest
-from .permission import PermissionService
+from .permission import PermissionService, mac_with_secret, verify_with_secret
 from .state import PrismaLikeStore
 from .types import (
     CompositionRecord,
@@ -391,10 +391,15 @@ class FabricRuntime:
                 }
                 for k, v in self.coordinator.derived.items()
             },
-            "permissions": self.permissions.snapshot(),
+            "permissions": self.permissions.snapshot(
+                mac_fn=mac_with_secret(self.identity.permission_mac_key())
+            ),
             "runtime_tier": "host-bridge",
             "fabric_phase": "COMPOSITIO",
-            "note": "Restore must re-validate current permissions; revoked grants stay revoked.",
+            "note": (
+                "Restore verifies permission MAC; tombstones block resurrection; "
+                "subject ids reminted — snapshot subject_id is not authoritative."
+            ),
         }
         path = self.store.save(f"Workspace-{workspace_id}", payload)
         # Also persist composition object candidate.
@@ -422,9 +427,13 @@ class FabricRuntime:
     def cold_restore(self, workspace_id: str) -> WorkspaceRecord:
         """Simulate cold restart: clear memory, reload prisma objects, re-check grants."""
         data = self.store.load(f"Workspace-{workspace_id}")
-        # Drop in-memory permission table then restore with revoked flags intact.
+        # Drop in-memory permission table then restore with MAC + tombstone rules.
         self.permissions = PermissionService()
-        self.permissions.restore(data["permissions"])
+        self.permissions.restore(
+            data["permissions"],
+            verify_fn=verify_with_secret(self.identity.permission_mac_key()),
+            require_mac=True,
+        )
         # Rehydrate layouts/state for known modules only.
         for mid, info in data.get("modules", {}).items():
             if mid not in self.modules:
@@ -437,9 +446,16 @@ class FabricRuntime:
             mod.event_subscriptions = list(info.get("event_subscriptions", []))
             if "interface_version" in info:
                 mod.interface_version = str(info["interface_version"])
-            # Rebind subject ids from snapshot if present.
-            if "subject_id" in info:
-                self._subjects[mid] = info["subject_id"]
+            # Remint subject — do not trust snapshot subject_id (spoof defense).
+            minted = self.identity.mint("module", mid)
+            if not self.identity.verify(minted):
+                raise FabricError(f"identity remint failed for {mid}")
+            snap_sid = info.get("subject_id")
+            if snap_sid and snap_sid != minted.subject_id:
+                raise FabricError(
+                    f"subject spoof rejected for {mid}: snapshot≠remint"
+                )
+            self._subjects[mid] = minted.subject_id
             for topic in mod.event_subscriptions:
                 self.coordinator.subscribe(mid, topic)
         comp_data = data.get("composition")

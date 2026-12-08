@@ -41,7 +41,7 @@
     {
       "step": 8,
       "ok": true,
-      "path": "/var/folders/p0/4mydp2x97t904qgfrpg4s3y00000gn/T/fabric-e2e-e9l8vumx/runtime/prisma/Workspace-ws.foundatio.demo.prisma"
+      "path": "/var/folders/p0/4mydp2x97t904qgfrpg4s3y00000gn/T/fabric-e2e-wpylrm0d/runtime/prisma/Workspace-ws.foundatio.demo.prisma"
     },
     {
       "step": 9,
@@ -71,12 +71,12 @@
   "metrics": [
     {
       "name": "module_install",
-      "ms": 0.29,
+      "ms": 0.063,
       "module_id": "mod.text.browse"
     },
     {
       "name": "module_install",
-      "ms": 0.164,
+      "ms": 0.052,
       "module_id": "mod.integrity.verify"
     },
     {
@@ -91,51 +91,51 @@
     },
     {
       "name": "compose",
-      "ms": 0.052,
+      "ms": 0.027,
       "composition_id": "comp.foundatio.demo"
     },
     {
       "name": "invoke",
-      "ms": 0.087,
+      "ms": 0.053,
       "module_id": "mod.text.browse",
       "capability": "browse"
     },
     {
       "name": "invoke",
-      "ms": 0.104,
+      "ms": 0.021,
       "module_id": "mod.text.browse",
       "capability": "emit"
     },
     {
       "name": "invoke",
-      "ms": 0.037,
+      "ms": 0.02,
       "module_id": "mod.integrity.verify",
       "capability": "ingest"
     },
     {
       "name": "invoke",
-      "ms": 0.113,
+      "ms": 0.052,
       "module_id": "mod.text.browse",
       "capability": "browse"
     },
     {
       "name": "compose",
-      "ms": 0.045,
+      "ms": 0.02,
       "composition_id": "comp.foundatio.demo"
     },
     {
       "name": "module_install",
-      "ms": 0.109,
+      "ms": 0.052,
       "module_id": "mod.text.browse"
     },
     {
       "name": "module_install",
-      "ms": 0.089,
+      "ms": 0.046,
       "module_id": "mod.integrity.verify"
     },
     {
       "name": "invoke",
-      "ms": 0.074,
+      "ms": 0.042,
       "module_id": "mod.text.browse",
       "capability": "browse"
     }

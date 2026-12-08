@@ -26,7 +26,11 @@ live_market=0
 
 ## Stopped
 
-Host feature expansion · repeated resource probes · FEDERATIO · Native clones · QEMU/V-Mail soak interference · MedCore edits · unauthorized merges.
+Product Host feature expansion · repeated resource probes · FEDERATIO · Native clones · QEMU/V-Mail soak interference · MedCore edits · unauthorized merges.
+
+## MAXIMA exception (authorized under §七)
+
+While Native remains BLOCKED: portable-core formal invariants, property/adversarial tests, authority-scheme competition, and static security hardening are **in scope**. Must not fake Native PASS or expand paid/hardware resources.
 
 ## Resume only when CONVERGENTIA delivers
 

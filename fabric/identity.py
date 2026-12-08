@@ -43,3 +43,7 @@ class IdentityService:
     def verify_signature(self, body: bytes, developer: str, signature: str) -> bool:
         expected = self.sign_manifest(body, developer)
         return hmac.compare_digest(expected, signature)
+
+    def permission_mac_key(self) -> bytes:
+        """Derived key for signing host permission snapshots (not Native V-ID)."""
+        return hmac.new(self._secret, b"fabric:permission-snapshot:v1", hashlib.sha256).digest()

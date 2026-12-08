@@ -5,22 +5,21 @@
   "base_foundatio": "ce33395aa6446a263680b855e67aaf95dbf26dab",
   "prisma_commit": "57c5aa979d755a3119dc63cbc8a5bdafae018a78",
   "foundatio_exit": 0,
-  "foundatio_seconds": 0.099,
+  "foundatio_seconds": 0.103,
   "compositio_exit": 0,
-  "compositio_seconds": 0.098,
+  "compositio_seconds": 0.092,
   "nativitas_3a_exit": 0,
-  "nativitas_3a_seconds": 0.625,
+  "nativitas_3a_seconds": 0.68,
   "phase3a_pass": true,
   "phase3b_native_el0": "BLOCKED",
   "resource_gate": {
-    "free_gi": 27.71,
-    "used_pct": 97.0,
-    "qemu_system_aarch64": 4,
+    "free_gi": 26.51,
+    "used_pct": 97.1,
+    "qemu_system_aarch64": 0,
     "vmail_soak_procs": 2,
     "phase3b_native_el0": "BLOCKED",
     "block_reasons": [
       "disk_pressure_<40Gi",
-      "active_qemu",
       "active_vmail_soak"
     ]
   },

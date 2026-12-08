@@ -1,0 +1,26 @@
+{
+  "program": "VELTRIX-MAXIMA",
+  "project": "Application-Fabric",
+  "mode": "integration_standby_portable_deep_rd",
+  "phase3a_pass": true,
+  "phase3b": "BLOCKED",
+  "native_vipc": "UNVERIFIED",
+  "nativitas_complete": false,
+  "production_clearance": false,
+  "live_market": 0,
+  "schemes": "docs/MAXIMA-AUTHORITY-SCHEMES.md",
+  "security_audit": "docs/MAXIMA-SECURITY-AUDIT.md",
+  "fixes": [
+    "AF-SEC-01 derived source-revoke bypass",
+    "AF-SEC-02 unsigned permission snapshots",
+    "AF-SEC-03 subject spoof on cold_restore",
+    "AF-SEC-04 concurrent lock",
+    "AF-SEC-05 tombstone resurrection"
+  ],
+  "tests": {
+    "maxima_formal": "7/7",
+    "foundatio": "5/5",
+    "compositio": "3/3",
+    "nativitas_3a": "6/6"
+  }
+}
