@@ -4,6 +4,7 @@
 | --- | --- |
 | Path | `~/Veltrix-Application-Fabric` |
 | Branch | `application-fabric-nativitas` |
+| Freeze commit | `843606080bc446226f8ea3d2ab6da4f7dfcf2fce` |
 | Base COMPOSITIO | `c328daa` |
 | Base FOUNDATIO | `ce33395` |
 | Prisma pin | `57c5aa9` (`57c5aa979d755a3119dc63cbc8a5bdafae018a78`) |
