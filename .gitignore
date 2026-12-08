@@ -6,3 +6,6 @@ data/state/
 *.egg-info/
 .DS_Store
 reports/raw/
+# Prisma SOVEREIGN freeze is a read-only worktree; recreate from pin JSON.
+deps/prisma-sovereign-57c5aa9/
+tools/fabric-prisma/target/

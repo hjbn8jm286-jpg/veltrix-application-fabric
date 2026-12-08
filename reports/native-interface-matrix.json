@@ -1,0 +1,162 @@
+{
+  "resource_gate": {
+    "free_gi": 11.55,
+    "used_pct": 98.8,
+    "qemu_system_aarch64": 4,
+    "vmail_soak_procs": 3,
+    "phase3b_native_el0": "BLOCKED",
+    "block_reasons": [
+      "disk_pressure_<40Gi",
+      "active_qemu",
+      "active_vmail_soak"
+    ]
+  },
+  "trees": {
+    "genesis_native": "/Users/dangzihao/Veltrix-Genesis-Day/Veltrix-Native",
+    "convergentia_native": "/Users/dangzihao/Veltrix-CONVERGENTIA/Veltrix-Native",
+    "convergentia_pins": "/Users/dangzihao/Veltrix-CONVERGENTIA/pins/SOURCES.json",
+    "prisma": "/Users/dangzihao/Veltrix-Prisma",
+    "universalis": "/Users/dangzihao/Veltrix-Universalis"
+  },
+  "interfaces": [
+    {
+      "name": "V-Kernel",
+      "evidence": {
+        "path": "/Users/dangzihao/Veltrix-Genesis-Day/Veltrix-Native/kernel",
+        "exists": true,
+        "size": 128
+      },
+      "status": "PRESENT",
+      "fabric_use": "do_not_embed_composition_in_kernel"
+    },
+    {
+      "name": "EL0",
+      "evidence": {
+        "userspace_genesis": true,
+        "userspace_convergentia": true
+      },
+      "status": "PRESENT_HOST_TREES",
+      "acceptance": "BLOCKED"
+    },
+    {
+      "name": "V-IPC",
+      "evidence": {
+        "named_v_ipc_docs": false,
+        "note": "No V-IPC path/string hit under Genesis-Day tip; do not invent ABI."
+      },
+      "status": "UNVERIFIED_ON_GENESIS_TIP"
+    },
+    {
+      "name": "V-SHM",
+      "evidence": {
+        "vshm_transport_md": {
+          "path": "/Users/dangzihao/Veltrix-Genesis-Day/Veltrix-Native/VSHM_NETWORK_TRANSPORT.md",
+          "exists": true,
+          "size": 3773
+        },
+        "u_shm_client": {
+          "path": "/Users/dangzihao/Veltrix-Genesis-Day/Veltrix-Native/userspace/apps/src/u_shm_client.rs",
+          "exists": true,
+          "size": 3790
+        },
+        "u_shm_server": {
+          "path": "/Users/dangzihao/Veltrix-Genesis-Day/Veltrix-Native/userspace/apps/src/u_shm_server.rs",
+          "exists": true,
+          "size": 3567
+        }
+      },
+      "status": "PRESENT_PARTIAL"
+    },
+    {
+      "name": "Capability",
+      "evidence": {
+        "convergentia_identity_doc": {
+          "path": "/Users/dangzihao/Veltrix-CONVERGENTIA/docs/IDENTITY-CAPABILITY.md",
+          "exists": true,
+          "size": 1266
+        }
+      },
+      "status": "DOCUMENTED_HOST",
+      "note": "Reuse VOS Capability; do not invent second authority"
+    },
+    {
+      "name": "V-Permission",
+      "evidence": {
+        "named_source_hit_genesis": false
+      },
+      "status": "UNVERIFIED_AS_NAMED_COMPONENT"
+    },
+    {
+      "name": "V-Package",
+      "evidence": {
+        "horizon_hd_package_reports": true
+      },
+      "status": "EVIDENCE_PARTIAL"
+    },
+    {
+      "name": "V-Event",
+      "evidence": {
+        "named_source_hit_genesis": false
+      },
+      "status": "UNVERIFIED_AS_NAMED_COMPONENT"
+    },
+    {
+      "name": "V-Theme",
+      "evidence": {
+        "named_source_hit_genesis": false
+      },
+      "status": "UNVERIFIED_AS_NAMED_COMPONENT"
+    },
+    {
+      "name": "v_desktop",
+      "evidence": {
+        "genesis": {
+          "path": "/Users/dangzihao/Veltrix-Genesis-Day/Veltrix-Native/userspace/apps/src/v_desktop.rs",
+          "exists": true,
+          "size": 71152
+        },
+        "convergentia": {
+          "path": "/Users/dangzihao/Veltrix-CONVERGENTIA/Veltrix-Native/userspace/apps/src/v_desktop.rs",
+          "exists": true,
+          "size": 119748
+        }
+      },
+      "status": "PRESENT_SOURCE",
+      "wired_to_fabric": false
+    },
+    {
+      "name": "Prisma native service",
+      "evidence": {
+        "svc_prisma": {
+          "path": "/Users/dangzihao/Veltrix-CONVERGENTIA/Veltrix-Native/userspace/apps/src/svc_prisma.rs",
+          "exists": true,
+          "size": 18674
+        },
+        "abi_prisma": 4,
+        "pins": "/Users/dangzihao/Veltrix-CONVERGENTIA/pins/SOURCES.json"
+      },
+      "status": "PRESENT_ON_CONVERGENTIA",
+      "fabric_host_phase3a": "WIRED_VIA_fabric-prisma",
+      "fabric_native_phase3b": "BLOCKED"
+    },
+    {
+      "name": "V-ID",
+      "evidence": {
+        "prisma_docs_native_vid": true
+      },
+      "status": "SPEC_PARTIAL",
+      "fabric_identity_level": "test-not-vid"
+    },
+    {
+      "name": "UNIVERSALIS UEC/UECS",
+      "evidence": {
+        "universalis_tree": true,
+        "head_note": "Host UNIVERSALIS pins via CONVERGENTIA SOURCES.json"
+      },
+      "status": "PRESENT_ECOSYSTEM"
+    }
+  ],
+  "production_clearance": false,
+  "live_market": 0,
+  "phase3b": "BLOCKED"
+}

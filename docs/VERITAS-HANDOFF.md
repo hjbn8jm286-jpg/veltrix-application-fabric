@@ -1,20 +1,31 @@
-# VERITAS-HANDOFF — Application Fabric COMPOSITIO 0.2.0
+# VERITAS-HANDOFF — Application Fabric NATIVITAS 3A
 
 | Field | Value |
 | --- | --- |
-| Path | ~/Veltrix-Application-Fabric |
-| Branch | application-fabric-compositio |
-| Base FOUNDATIO | ce33395 |
-| Runtime | host-bridge |
-| Native EL0 | BLOCKED |
-| production_clearance | false |
-| live_market | 0 |
+| Path | `~/Veltrix-Application-Fabric` |
+| Branch | `application-fabric-nativitas` |
+| Base COMPOSITIO | `c328daa` |
+| Base FOUNDATIO | `ce33395` |
+| Prisma pin | `57c5aa9` (`57c5aa979d755a3119dc63cbc8a5bdafae018a78`) |
+| Runtime | host-bridge + real PrismaLiveStore |
+| Native EL0 / GUI / business loop | **BLOCKED** |
+| `production_clearance` | `false` |
+| `live_market` | `0` |
+| NATIVITAS complete | **false** (3B gated) |
 
-Reproduce:
+## Reproduce
+
 ```bash
 cd ~/Veltrix-Application-Fabric
-PYTHONDONTWRITEBYTECODE=1 python3 scripts/run_compositio.py
-shasum -a 256 -c SHA256SUMS
+bash scripts/pin_prisma_sovereign.sh
+cd tools/fabric-prisma && CARGO_TARGET_DIR=/Users/dangzihao/Veltrix-Prisma/target cargo build --release --offline
+cd ../..
+PYTHONDONTWRITEBYTECODE=1 python3 scripts/run_nativitas.py
+# also protect prior suites:
+python3 scripts/run_foundatio.py
+python3 scripts/run_compositio.py
 ```
 
-Do not upgrade host PASS to Native PASS.
+## Honesty
+
+Do not upgrade host PASS to Native PASS. Phase 4 FEDERATIO not started.

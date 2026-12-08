@@ -1,0 +1,9 @@
+[package]
+name = "fabric-prisma"
+version = "0.3.0"
+edition = "2021"
+publish = false
+description = "Thin Application Fabric CLI over pinned Prisma SOVEREIGN 57c5aa9 (no prisma-core copy)."
+
+[dependencies]
+prisma-core = { path = "../../deps/prisma-sovereign-57c5aa9/prisma-core", features = ["std"] }

@@ -2,14 +2,16 @@ from __future__ import annotations
 
 """Prisma SOVEREIGN integration adapter for Application Fabric.
 
-Does NOT vendor or reimplement prisma-core. Host COMPOSITIO still uses
-PrismaLikeStore JSON candidates. Real SOVEREIGN wiring is PARTIAL/BLOCKED
-until Native/disk conditions allow and a pinned API is verified.
+Host COMPOSITIO JSON (PrismaLikeStore) remains available for regression.
+Phase 3A wires real SOVEREIGN via fabric-prisma + PrismaLiveStore.
+Native EL0 Prisma remains BLOCKED under current disk/QEMU/soak gates.
 """
 
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
+
+from .prisma_live import PRISMA_ADAPTER, PRISMA_COMMIT, resolve_fabric_prisma_bin
 
 
 @dataclass
@@ -21,7 +23,11 @@ class PrismaIntegrationStatus:
 
 
 def probe_prisma_trees() -> dict[str, Any]:
+    pin_path = Path(
+        "/Users/dangzihao/Veltrix-Application-Fabric/deps/prisma-sovereign-57c5aa9"
+    )
     candidates = [
+        pin_path / "prisma-core",
         Path("/Users/dangzihao/Veltrix-Prisma/prisma-core"),
         Path("/Users/dangzihao/Veltrix-Universalis/prisma-core"),
     ]
@@ -34,14 +40,27 @@ def probe_prisma_trees() -> dict[str, Any]:
                 "lib_rs": (p / "src" / "lib.rs").exists() if p.exists() else False,
             }
         )
-    # Attempt import of nothing; Fabric must not depend on compiling Rust here.
+
+    binary_ok = False
+    binary_path = None
+    binary_err = None
+    try:
+        binary_path = str(resolve_fabric_prisma_bin())
+        binary_ok = True
+    except Exception as exc:  # noqa: BLE001
+        binary_err = str(exc)
+
+    sovereign = "WIRED" if pin_path.exists() and binary_ok else "PARTIAL"
     status = PrismaIntegrationStatus(
+        prisma_sovereign_import=sovereign if sovereign == "WIRED" else "PARTIAL",
         notes=[
-            "Fabric persists Composition/Workspace/ModuleState as host *.prisma JSON.",
-            "No prisma-core source is copied into this repository.",
-            "SOVEREIGN create/grant/revoke/restore not invoked in COMPOSITIO 0.2.0 host suite.",
+            f"Pinned SOVEREIGN commit={PRISMA_COMMIT}",
+            f"Identity adapter={PRISMA_ADAPTER} (not Native V-ID)",
+            "Host *.prisma JSON candidates retained for FOUNDATIO/COMPOSITIO regression.",
+            "Real Container create/put/get/grant/revoke/project via fabric-prisma.",
             "Native Prisma EL0 remains BLOCKED (disk + active soak/QEMU).",
-        ]
+            "Freeze sources under deps/ are read-only path deps; not modified.",
+        ],
     )
     return {
         "status": status.__dict__,
@@ -51,5 +70,19 @@ def probe_prisma_trees() -> dict[str, Any]:
             "Workspace.prisma",
             "ModuleState.prisma",
         ],
-        "sovereign_api": "NOT_WIRED",
+        "objects_supported_sovereign": [
+            "Composition",
+            "Workspace",
+            "Module State",
+            "Capability Reference",
+            "Dependency Graph",
+            "Authorization Reference",
+            "Layout",
+            "Execution Evidence",
+        ],
+        "sovereign_api": sovereign,
+        "pin_commit": PRISMA_COMMIT,
+        "fabric_prisma_bin": binary_path,
+        "fabric_prisma_error": binary_err,
+        "adapter": PRISMA_ADAPTER,
     }

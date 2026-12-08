@@ -1,0 +1,87 @@
+{
+  "phase": "NATIVITAS",
+  "version": "0.3.0-nativitas-3a",
+  "base_compositio": "c328daa22fcdb011ff49bc70bd8a0e3f72acf3ef",
+  "base_foundatio": "ce33395aa6446a263680b855e67aaf95dbf26dab",
+  "prisma_commit": "57c5aa979d755a3119dc63cbc8a5bdafae018a78",
+  "foundatio_exit": 0,
+  "foundatio_seconds": 0.128,
+  "compositio_exit": 0,
+  "compositio_seconds": 0.121,
+  "nativitas_3a_exit": 0,
+  "nativitas_3a_seconds": 0.788,
+  "phase3a_pass": true,
+  "phase3b_native_el0": "BLOCKED",
+  "resource_gate": {
+    "free_gi": 11.55,
+    "used_pct": 98.8,
+    "qemu_system_aarch64": 4,
+    "vmail_soak_procs": 3,
+    "phase3b_native_el0": "BLOCKED",
+    "block_reasons": [
+      "disk_pressure_<40Gi",
+      "active_qemu",
+      "active_vmail_soak"
+    ]
+  },
+  "prisma_probe": {
+    "status": {
+      "host_json_candidates": "PASS",
+      "prisma_sovereign_import": "WIRED",
+      "native_el0": "BLOCKED",
+      "notes": [
+        "Pinned SOVEREIGN commit=57c5aa979d755a3119dc63cbc8a5bdafae018a78",
+        "Identity adapter=test-not-vid (not Native V-ID)",
+        "Host *.prisma JSON candidates retained for FOUNDATIO/COMPOSITIO regression.",
+        "Real Container create/put/get/grant/revoke/project via fabric-prisma.",
+        "Native Prisma EL0 remains BLOCKED (disk + active soak/QEMU).",
+        "Freeze sources under deps/ are read-only path deps; not modified."
+      ]
+    },
+    "trees": [
+      {
+        "path": "/Users/dangzihao/Veltrix-Application-Fabric/deps/prisma-sovereign-57c5aa9/prisma-core",
+        "exists": true,
+        "lib_rs": true
+      },
+      {
+        "path": "/Users/dangzihao/Veltrix-Prisma/prisma-core",
+        "exists": true,
+        "lib_rs": true
+      },
+      {
+        "path": "/Users/dangzihao/Veltrix-Universalis/prisma-core",
+        "exists": true,
+        "lib_rs": true
+      }
+    ],
+    "objects_supported_host": [
+      "Composition.prisma",
+      "Workspace.prisma",
+      "ModuleState.prisma"
+    ],
+    "objects_supported_sovereign": [
+      "Composition",
+      "Workspace",
+      "Module State",
+      "Capability Reference",
+      "Dependency Graph",
+      "Authorization Reference",
+      "Layout",
+      "Execution Evidence"
+    ],
+    "sovereign_api": "WIRED",
+    "pin_commit": "57c5aa979d755a3119dc63cbc8a5bdafae018a78",
+    "fabric_prisma_bin": "/Users/dangzihao/Veltrix-Prisma/target/release/fabric-prisma",
+    "fabric_prisma_error": null,
+    "adapter": "test-not-vid"
+  },
+  "fabric_prisma_bin": "/Users/dangzihao/Veltrix-Prisma/target/release/fabric-prisma",
+  "fabric_prisma_sha256": "695c45f6041fcf4f766e040a4c19b7aad781a105f98beb1f26189cfd1c65f2bf",
+  "runtime_tier": "host-bridge",
+  "native_el0": "BLOCKED",
+  "production_clearance": false,
+  "live_market": 0,
+  "nativitas_complete": false,
+  "note": "Phase 3B BLOCKED until disk/QEMU/soak clear; host must not fake Native PASS"
+}

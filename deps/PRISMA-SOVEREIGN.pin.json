@@ -1,0 +1,12 @@
+{
+  "name": "prisma-sovereign",
+  "commit": "57c5aa979d755a3119dc63cbc8a5bdafae018a78",
+  "short": "57c5aa9",
+  "source_hint": "/Users/dangzihao/Veltrix-Universalis or /Users/dangzihao/Veltrix-Prisma",
+  "local_worktree": "deps/prisma-sovereign-57c5aa9",
+  "policy": "read-only path dependency; do not modify freeze sources",
+  "adapter": "test-not-vid",
+  "fabric_bridge": "tools/fabric-prisma",
+  "build": "CARGO_TARGET_DIR=/Users/dangzihao/Veltrix-Prisma/target cargo build --release --offline -p fabric-prisma",
+  "recreate": "git -C <prisma-or-universalis> worktree add /Users/dangzihao/Veltrix-Application-Fabric/deps/prisma-sovereign-57c5aa9 57c5aa979d755a3119dc63cbc8a5bdafae018a78"
+}

@@ -75,7 +75,7 @@
     {
       "step": 15,
       "ok": true,
-      "path": "/var/folders/p0/4mydp2x97t904qgfrpg4s3y00000gn/T/fabric-compositio-q7f95z1x/runtime/prisma/Workspace-ws.compositio.main.prisma"
+      "path": "/var/folders/p0/4mydp2x97t904qgfrpg4s3y00000gn/T/fabric-compositio-jvdnalsh/runtime/prisma/Workspace-ws.compositio.main.prisma"
     },
     {
       "step": 16,
@@ -98,24 +98,24 @@
     {
       "step": 20,
       "ok": true,
-      "rss0": 18350080,
-      "rss1": 18710528
+      "rss0": 18661376,
+      "rss1": 19054592
     }
   ],
   "metrics": [
     {
       "name": "module_install",
-      "ms": 0.071,
+      "ms": 0.134,
       "module_id": "mod.text.browse"
     },
     {
       "name": "module_install",
-      "ms": 0.058,
+      "ms": 0.106,
       "module_id": "mod.integrity.verify"
     },
     {
       "name": "module_install",
-      "ms": 0.047,
+      "ms": 0.085,
       "module_id": "mod.report.builder"
     },
     {
@@ -135,125 +135,132 @@
     },
     {
       "name": "compose",
-      "ms": 0.037,
+      "ms": 0.063,
       "composition_id": "comp.compositio.main"
     },
     {
       "name": "invoke",
-      "ms": 0.054,
+      "ms": 0.097,
       "module_id": "mod.text.browse",
       "capability": "browse"
     },
     {
       "name": "invoke",
-      "ms": 0.021,
+      "ms": 0.037,
       "module_id": "mod.integrity.verify",
       "capability": "ingest"
     },
     {
       "name": "invoke",
-      "ms": 0.013,
+      "ms": 0.023,
       "module_id": "mod.report.builder",
       "capability": "build"
     },
     {
       "name": "module_add",
-      "ms": 0.016,
+      "ms": 0.029,
       "module_id": "mod.integrity.verify"
     },
     {
       "name": "invoke",
-      "ms": 0.054,
+      "ms": 0.083,
       "module_id": "mod.text.browse",
       "capability": "browse"
     },
     {
       "name": "invoke",
-      "ms": 0.02,
+      "ms": 0.034,
       "module_id": "mod.integrity.verify",
       "capability": "ingest"
     },
     {
       "name": "invoke",
-      "ms": 0.011,
+      "ms": 0.019,
       "module_id": "mod.report.builder",
       "capability": "build"
     },
     {
       "name": "module_install",
-      "ms": 0.053,
+      "ms": 0.094,
       "module_id": "mod.incompatible.v2"
     },
     {
       "name": "compose",
-      "ms": 0.01,
+      "ms": 0.017,
       "composition_id": "comp.compositio.child"
     },
     {
       "name": "invoke",
-      "ms": 0.052,
+      "ms": 0.09,
       "module_id": "mod.text.browse",
       "capability": "browse"
     },
     {
       "name": "compose_mutate",
-      "ms": 0.028,
+      "ms": 0.048,
       "composition_id": "comp.compositio.main"
     },
     {
       "name": "compose_mutate",
-      "ms": 0.015,
+      "ms": 0.027,
       "composition_id": "comp.compositio.main"
     },
     {
       "name": "compose_mutate",
-      "ms": 0.032,
+      "ms": 0.054,
       "composition_id": "comp.compositio.main"
     },
     {
       "name": "compose_mutate_fail",
-      "ms": 0.031,
+      "ms": 0.054,
       "composition_id": "comp.compositio.main"
     },
     {
       "name": "compose_mutate_fail",
-      "ms": 0.037,
+      "ms": 0.061,
       "composition_id": "comp.compositio.main"
     },
     {
       "name": "compose_mutate",
-      "ms": 0.047,
+      "ms": 0.081,
       "composition_id": "comp.compositio.main"
     },
     {
       "name": "module_install",
-      "ms": 0.071,
+      "ms": 0.106,
       "module_id": "mod.text.browse"
     },
     {
       "name": "module_install",
-      "ms": 0.069,
+      "ms": 0.092,
       "module_id": "mod.integrity.verify"
     },
     {
       "name": "module_install",
-      "ms": 0.054,
+      "ms": 0.078,
       "module_id": "mod.report.builder"
     }
   ],
   "prisma": {
     "status": {
       "host_json_candidates": "PASS",
-      "prisma_sovereign_import": "PARTIAL",
+      "prisma_sovereign_import": "WIRED",
       "native_el0": "BLOCKED",
       "notes": [
-        "Fabric persists Composition/Workspace/ModuleState as host *.prisma JSON.",
-        "No prisma-core source is copied into this repository.",
-        "SOVEREIGN create/grant/revoke/restore not invoked in COMPOSITIO 0.2.0 host suite.",
-        "Native Prisma EL0 remains BLOCKED (disk + active soak/QEMU)."
+        "Pinned SOVEREIGN commit=57c5aa979d755a3119dc63cbc8a5bdafae018a78",
+        "Identity adapter=test-not-vid (not Native V-ID)",
+        "Host *.prisma JSON candidates retained for FOUNDATIO/COMPOSITIO regression.",
+        "Real Container create/put/get/grant/revoke/project via fabric-prisma.",
+        "Native Prisma EL0 remains BLOCKED (disk + active soak/QEMU).",
+        "Freeze sources under deps/ are read-only path deps; not modified."
       ]
     },
     "trees": [
+      {
+        "path": "/Users/dangzihao/Veltrix-Application-Fabric/deps/prisma-sovereign-57c5aa9/prisma-core",
+        "exists": true,
+        "lib_rs": true
+      },
       {
         "path": "/Users/dangzihao/Veltrix-Prisma/prisma-core",
         "exists": true,
@@ -270,7 +277,21 @@
       "Workspace.prisma",
       "ModuleState.prisma"
     ],
-    "sovereign_api": "NOT_WIRED"
+    "objects_supported_sovereign": [
+      "Composition",
+      "Workspace",
+      "Module State",
+      "Capability Reference",
+      "Dependency Graph",
+      "Authorization Reference",
+      "Layout",
+      "Execution Evidence"
+    ],
+    "sovereign_api": "WIRED",
+    "pin_commit": "57c5aa979d755a3119dc63cbc8a5bdafae018a78",
+    "fabric_prisma_bin": "/Users/dangzihao/Veltrix-Prisma/target/release/fabric-prisma",
+    "fabric_prisma_error": null,
+    "adapter": "test-not-vid"
   },
   "pass": true
 }
