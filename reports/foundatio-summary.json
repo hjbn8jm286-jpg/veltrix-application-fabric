@@ -1,6 +1,6 @@
 {
   "exit_code": 0,
-  "elapsed_s": 0.065,
+  "elapsed_s": 0.697,
   "runtime_tier": "host-bridge",
   "native_el0": "BLOCKED",
   "production_clearance": false,

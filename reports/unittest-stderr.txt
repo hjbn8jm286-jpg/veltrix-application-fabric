@@ -1,10 +1,19 @@
+test_20_step_compositio (test_compositio_e2e.CompositioE2ETest) ... ok
+test_atomic_rollback (test_compositio_e2e.CompositioE2ETest) ... ok
+test_create_destroy_loop (test_compositio_e2e.PerformanceCompositioTest) ... ok
 test_13_step_real_composition (test_foundatio_e2e.FoundatioE2ETest) ... ok
 test_crash_isolation (test_foundatio_e2e.FoundatioE2ETest) ... ok
 test_malicious_manifest_and_cycles (test_foundatio_e2e.FoundatioE2ETest) ... ok
 test_traditional_window_preserved (test_foundatio_e2e.FoundatioE2ETest) ... ok
 test_measure_baseline (test_foundatio_e2e.PerformanceSmokeTest) ... ok
+test_01_pin_real_prisma (test_nativitas_3a.Nativitas3ATest) ... ok
+test_02_save_composition_and_module_state (test_nativitas_3a.Nativitas3ATest) ... ok
+test_03_differential_vistas_grant_revoke_cold (test_nativitas_3a.Nativitas3ATest) ... ok
+test_04_portable_core_and_adapters (test_nativitas_3a.Nativitas3ATest) ... ok
+test_05_native_matrix_honest (test_nativitas_3a.Nativitas3ATest) ... ok
+test_06_limitations_documented (test_nativitas_3a.Nativitas3ATest) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 0.014s
+Ran 14 tests in 0.602s
 
 OK

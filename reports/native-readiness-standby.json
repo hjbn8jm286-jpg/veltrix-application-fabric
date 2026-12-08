@@ -1,0 +1,39 @@
+{
+  "phase": "NATIVITAS-NATIVE-READINESS",
+  "mode": "integration_standby",
+  "accepted_3a_code_freeze": "843606080bc446226f8ea3d2ab6da4f7dfcf2fce",
+  "docs_tip_prior": "abf717adddeb850bd67450e22e3e221f9c57f24b",
+  "delta_8436060_to_abf717a": {
+    "files": ["docs/VERITAS-HANDOFF.md"],
+    "note": "docs stamp only; 3A evidence owned by 8436060"
+  },
+  "hub_memory_3a": "736a01b99e00239a",
+  "hub_handoff_3a": 268,
+  "hub_note_3a": 269,
+  "nativitas_complete": false,
+  "production_clearance": false,
+  "live_market": 0,
+  "phase3b": "BLOCKED",
+  "vipc": "UNVERIFIED",
+  "resource_gate": {
+    "observed_at": "2026-12-08T20:20+08:00",
+    "free_gi": 11.41,
+    "used_pct": 98.8,
+    "qemu_system_aarch64": 4,
+    "vmail_soak_procs": 2,
+    "utm_related": 1,
+    "block_reasons": [
+      "disk_pressure_<40Gi",
+      "active_qemu",
+      "active_vmail_soak"
+    ]
+  },
+  "host_scope_expanded": false,
+  "federatio_started": false,
+  "regressions_rerun": {
+    "foundatio_discover_exit": 0,
+    "compositio_exit": 0,
+    "nativitas_exit": 0,
+    "phase3a_pass": true
+  }
+}

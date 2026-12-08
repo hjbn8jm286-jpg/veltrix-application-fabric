@@ -1,8 +1,8 @@
 {
   "foundatio_regression_exit": 0,
-  "foundatio_seconds": 0.064,
+  "foundatio_seconds": 0.094,
   "compositio_exit": 0,
-  "compositio_seconds": 0.06,
+  "compositio_seconds": 0.093,
   "pass": true,
   "runtime_tier": "host-bridge",
   "native_el0": "BLOCKED",

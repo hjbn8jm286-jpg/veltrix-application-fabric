@@ -1,7 +1,7 @@
 {
   "loops": 30,
-  "total_ms": 4.208,
-  "avg_ms": 0.14,
+  "total_ms": 4.391,
+  "avg_ms": 0.146,
   "runtime_tier": "host-bridge",
   "note": "Create/destroy without full process reset; leak check is qualitative."
 }

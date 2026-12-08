@@ -1,32 +1,46 @@
-# VERITAS-HANDOFF — Application Fabric NATIVITAS 3A
+# VERITAS-HANDOFF — Application Fabric NATIVITAS (Native Readiness)
 
 | Field | Value |
 | --- | --- |
 | Path | `~/Veltrix-Application-Fabric` |
 | Branch | `application-fabric-nativitas` |
-| Freeze commit | `843606080bc446226f8ea3d2ab6da4f7dfcf2fce` |
+| Phase 3A code freeze | `843606080bc446226f8ea3d2ab6da4f7dfcf2fce` |
+| Docs tip (prior stamp) | `abf717adddeb850bd67450e22e3e221f9c57f24b` |
+| 8436060↔abf717a delta | **1 file**: `docs/VERITAS-HANDOFF.md` (+1 freeze-hash line). **All 3A acceptance evidence belongs to `8436060`.** |
 | Base COMPOSITIO | `c328daa` |
 | Base FOUNDATIO | `ce33395` |
-| Prisma pin | `57c5aa9` (`57c5aa979d755a3119dc63cbc8a5bdafae018a78`) |
-| Runtime | host-bridge + real PrismaLiveStore |
-| Native EL0 / GUI / business loop | **BLOCKED** |
+| Prisma pin | `57c5aa9` |
+| Hub memory (3A) | `736a01b99e00239a` |
+| Hub handoff / note | `#268` / `#269` |
+| Runtime | host-bridge + PrismaLiveStore (3A) |
+| Native EL0 / IPC / GUI / business | **BLOCKED / UNVERIFIED** |
+| Mode | **integration standby** |
+| `nativitas_complete` | `false` |
 | `production_clearance` | `false` |
 | `live_market` | `0` |
-| NATIVITAS complete | **false** (3B gated) |
 
-## Reproduce
+## Evidence attribution
+
+| Artifact | Owns |
+| --- | --- |
+| `8436060` | Prisma live wiring, portable/native adapters, 3A tests, Chapter 26 docs, `reports/nativitas-summary.json` |
+| `abf717a` | Documentation stamp of freeze hash only — **not** a new acceptance run |
+
+## Reproduce (development-side, not Native)
 
 ```bash
 cd ~/Veltrix-Application-Fabric
-bash scripts/pin_prisma_sovereign.sh
-cd tools/fabric-prisma && CARGO_TARGET_DIR=/Users/dangzihao/Veltrix-Prisma/target cargo build --release --offline
-cd ../..
-PYTHONDONTWRITEBYTECODE=1 python3 scripts/run_nativitas.py
-# also protect prior suites:
+git checkout application-fabric-nativitas
 python3 scripts/run_foundatio.py
 python3 scripts/run_compositio.py
+python3 scripts/run_nativitas.py
 ```
 
-## Honesty
+## Native next
 
-Do not upgrade host PASS to Native PASS. Phase 4 FEDERATIO not started.
+1. CONVERGENTIA answers `docs/NATIVE-DEPENDENCY-REQUEST.md`
+2. Cleared env per `docs/NATIVE-RESOURCE-REQUIREMENTS.md`
+3. Execute `docs/NATIVITAS-3B-ACCEPTANCE.md`
+4. Only then freeze complete NATIVITAS candidate
+
+FEDERATIO not started. MedCore untouched. No host scope expansion this round.

@@ -1,9 +1,9 @@
 {
   "resource_gate": {
-    "free_gi": 11.55,
-    "used_pct": 98.8,
+    "free_gi": 27.71,
+    "used_pct": 97.0,
     "qemu_system_aarch64": 4,
-    "vmail_soak_procs": 3,
+    "vmail_soak_procs": 2,
     "phase3b_native_el0": "BLOCKED",
     "block_reasons": [
       "disk_pressure_<40Gi",
