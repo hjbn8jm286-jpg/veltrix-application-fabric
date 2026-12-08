@@ -1,8 +1,11 @@
 # MUTATION-TEST-REPORT
 
-Isolation mutants in `fabric/adversaria/mutation.py` (not product path):
-- union decide
-- skip source check
-- ignore composition id
+Retains ADVERSARIA isolation mutants (union decide / skip source / ignore composition).
 
-`test_mutation_caught` asserts divergence from real `decide` / binding.
+UNIVERSALIS negative behaviors covered by product logic tests:
+- Hot replace without grant_new → ROLLBACK
+- Sensitivity downgrade → contracts incompatible
+- Prisma false → negotiate denied
+- Async accept on version skew → False
+
+Mutants stay out of formal candidates.

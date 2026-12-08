@@ -1,13 +1,5 @@
-# PERFORMANCE-REPORT — ADVERSARIA
+# PERFORMANCE-REPORT — UNIVERSALIS
 
-Bounded microbench (unittest wall, order-of-ms):
+Bounded micro (unittest): negotiate/version commit/hot-replace/lease/op-log all sub-ms on host.
 
-| Op | Observation |
-| --- | --- |
-| Topology build ×7 | sub-ms |
-| Capability bind+verify | sub-ms |
-| Shared broker dual invoke | sub-ms |
-| Concurrent harness 5 threads | &lt;2s barrier timeout budget |
-| Model lattice (PROBATIO) | &lt;100ms |
-
-Native/scale growth curves: **BLOCKED** (no 3B env). Resource limits enforced in closure allocate.
+Native scale curves BLOCKED. Safety not traded for speed.

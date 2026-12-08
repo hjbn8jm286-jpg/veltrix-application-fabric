@@ -1,20 +1,19 @@
-# VERITAS-HANDOFF — COMPOSITIO ADVERSARIA
+# VERITAS-HANDOFF — COMPOSITIO UNIVERSALIS + baseline review request
 
 | Field | Value |
 | --- | --- |
-| Branch | `application-fabric-maxima-adversaria` |
-| PROBATIO | `e98fd54` (preserve) |
-| MAXIMA harden | `a081fd9` |
-| 3A freeze | `8436060` **SECURITY-BLOCKLIST** |
-| Hub | `#274` retained · PROBATIO `#340/#341` · memory `ac5d3f5e7cadac7d` |
-| Baseline elevation | **not authorized** |
+| Branch | `application-fabric-maxima-universalis` |
+| Security candidate | **`756095a`** (ADVERSARIA) — request independent review |
+| UNIVERSALIS research | this branch tip (parallel; not baseline) |
+| Blocklisted | `8436060` |
+| Harden | `a081fd9` |
+| PROBATIO | `e98fd54` |
+| Hub | `#274` retained · ADVERSARIA `#346/#347` · memory `71959e00bea01665` |
 
-## Packet for VERITAS
+## Ask
 
-1. Impact of `8436060` AF-SEC-01..05  
-2. Fixes in `a081fd9`  
-3. Formal PROBATIO `e98fd54`  
-4. ADVERSARIA shared/recursive/malicious/async/mutation results  
-5. Model limits + harness history (Barrier mismatch)
+1. Independent security review of `756095a` vs `8436060` delta (AF-SEC-01..05).  
+2. Do **not** treat research UNIVERSALIS tip as auto-promotion.  
+3. Founder approval required for formal baseline change.
 
-Dev-side ≠ independent acceptance. Founder approval required for any baseline change.
+Dev-side ≠ VERITAS. Native PASS not claimed.

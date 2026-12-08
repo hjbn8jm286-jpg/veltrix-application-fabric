@@ -1,0 +1,32 @@
+{
+  "program": "COMPOSITIO-UNIVERSALIS",
+  "branch": "application-fabric-maxima-universalis",
+  "security_candidate_for_veritas": "756095a",
+  "base_adversaria": "756095a",
+  "base_probatio": "e98fd54",
+  "base_maxima": "a081fd9",
+  "nativitas_3a_freeze": "8436060",
+  "security_blocklist": [
+    "8436060"
+  ],
+  "counts": {
+    "foundatio": 5,
+    "compositio": 3,
+    "nativitas_3a": 6,
+    "maxima": 7,
+    "probatio": 14,
+    "adversaria": 12,
+    "universalis": 12,
+    "historical_unit": 47,
+    "total_with_universalis": 59
+  },
+  "phase3a_pass": true,
+  "phase3b": "BLOCKED",
+  "native_vipc": "UNVERIFIED",
+  "nativitas_complete": false,
+  "production_clearance": false,
+  "live_market": 0,
+  "baseline_elevated": false,
+  "veritas_review_requested_for": "756095a",
+  "ts": "2026-12-08T21:41:25+0800"
+}

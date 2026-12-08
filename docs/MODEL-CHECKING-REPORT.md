@@ -1,21 +1,16 @@
 # MODEL-CHECKING-REPORT
 
-## PROBATIO (retained)
+## Retained (PROBATIO/ADVERSARIA)
+
+Dual-plane lattice · composition SM · topologies · closure · capability bind
+
+## UNIVERSALIS
 
 | Model | Method | Result |
 | --- | --- | --- |
-| Dual-plane decide | Exhaustive lattice | PASS |
-| Composition SM | Bounded BFS | PASS |
+| DynamicCompositionSM path | Executable transitions | PASS |
+| Version monotonicity | commit/restore_as_current | PASS |
+| Txn atomicity | validate-fail rollback | PASS |
+| Negotiate differential | host×prisma cases | PASS |
 
-## ADVERSARIA additions
-
-| Model | Method | Result |
-| --- | --- | --- |
-| Topology cycle | Graph DFS | PASS (`detect_cycle`) |
-| Closure no-expansion | Executable invariant | PASS |
-| Capability bind | HMAC + field equality | PASS |
-| Async delivery | Generation×grant×alive | PASS |
-| Shared-module isolation | Dual composition broker | PASS |
-
-Assumptions: abstract topologies; no Native IPC; no timing channels.
-Model PASS ≠ full-system proof.
+Assumptions: abstract phases; no Native IPC; no timing. Model ≠ full-system proof.

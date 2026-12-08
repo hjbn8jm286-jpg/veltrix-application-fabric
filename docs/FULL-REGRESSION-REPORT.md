@@ -1,15 +1,17 @@
-# FULL-REGRESSION-REPORT — MAXIMA III ADVERSARIA
+# FULL-REGRESSION-REPORT — MAXIMA IV UNIVERSALIS
 
-| Suite | Count | Notes |
-| --- | --- | --- |
-| FOUNDATIO | 5 | protected |
-| COMPOSITIO | 3 (+20-step E2E) | protected |
-| NATIVITAS 3A | 6 | dev-side |
-| MAXIMA | 7 | a081fd9 |
-| PROBATIO | 14 | e98fd54 |
-| **ADVERSARIA** | **12** | independent |
-| **Total unit** | **47** | 35 historical + 12 new (Ch23 “35” = prior generations; ADVERSARIA additive) |
+| Suite | Count |
+| --- | --- |
+| FOUNDATIO | 5 |
+| COMPOSITIO | 3 (+20-step E2E) |
+| NATIVITAS 3A | 6 |
+| MAXIMA | 7 |
+| PROBATIO | 14 |
+| ADVERSARIA | 12 |
+| **UNIVERSALIS** | **12** (independent) |
+| Historical unit | **47** |
+| With UNIVERSALIS | **59** |
 
-Report model-state counts, test-method counts, and business steps **separately** — not summed as one metric.
+Model states / property inputs / test methods / business steps reported separately.
 
-Flags: `phase3a_pass=true` · `phase3b=BLOCKED` · `native_vipc=UNVERIFIED` · `nativitas_complete=false` · `production_clearance=false` · `live_market=0`
+Flags unchanged: phase3a_pass=true · phase3b=BLOCKED · native_vipc=UNVERIFIED · nativitas_complete=false · production_clearance=false · live_market=0 · baseline_elevated=false
