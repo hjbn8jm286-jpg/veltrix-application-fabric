@@ -1,0 +1,7 @@
+# COMPOSITION-STATE-MACHINE
+
+Phases: VOID→CREATED→ATTACHED→CONNECTED→GRANTED→EXECUTING→DERIVED→REVOKED→DETACHED→SAVED→RESTORED→DESTROYED.
+
+Critical invariant: **RESTORE clears `auth_live`**; EXECUTE/DERIVE after RESTORE require fresh GRANT.
+
+Code: `fabric/probatio/state_machine.py`.

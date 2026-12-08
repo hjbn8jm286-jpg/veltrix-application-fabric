@@ -1,0 +1,20 @@
+{
+  "program": "NEXUS-PROBATIO",
+  "branch": "application-fabric-maxima-probatio",
+  "base_maxima": "a081fd9",
+  "nativitas_3a_freeze": "8436060",
+  "security_blocklist": [
+    "8436060"
+  ],
+  "probatio_tests": "14/14",
+  "maxima_tests": "7/7",
+  "phase3a_pass": true,
+  "phase3b": "BLOCKED",
+  "native_vipc": "UNVERIFIED",
+  "nativitas_complete": false,
+  "production_clearance": false,
+  "live_market": 0,
+  "prisma_pin": "57c5aa9",
+  "prisma_maxima_study": "b7fd29c",
+  "ts": "2026-12-08T21:18:18+0800"
+}

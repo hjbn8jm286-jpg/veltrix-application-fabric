@@ -75,7 +75,7 @@
     {
       "step": 15,
       "ok": true,
-      "path": "/var/folders/p0/4mydp2x97t904qgfrpg4s3y00000gn/T/fabric-compositio-p83i0zit/runtime/prisma/Workspace-ws.compositio.main.prisma"
+      "path": "/var/folders/p0/4mydp2x97t904qgfrpg4s3y00000gn/T/fabric-compositio-hgq67p1v/runtime/prisma/Workspace-ws.compositio.main.prisma"
     },
     {
       "step": 16,
@@ -98,24 +98,24 @@
     {
       "step": 20,
       "ok": true,
-      "rss0": 18710528,
-      "rss1": 19120128
+      "rss0": 18677760,
+      "rss1": 19087360
     }
   ],
   "metrics": [
     {
       "name": "module_install",
-      "ms": 0.08,
+      "ms": 0.084,
       "module_id": "mod.text.browse"
     },
     {
       "name": "module_install",
-      "ms": 0.057,
+      "ms": 0.059,
       "module_id": "mod.integrity.verify"
     },
     {
       "name": "module_install",
-      "ms": 0.045,
+      "ms": 0.046,
       "module_id": "mod.report.builder"
     },
     {
@@ -135,12 +135,12 @@
     },
     {
       "name": "compose",
-      "ms": 0.037,
+      "ms": 0.041,
       "composition_id": "comp.compositio.main"
     },
     {
       "name": "invoke",
-      "ms": 0.059,
+      "ms": 0.049,
       "module_id": "mod.text.browse",
       "capability": "browse"
     },
@@ -158,12 +158,12 @@
     },
     {
       "name": "module_add",
-      "ms": 0.017,
+      "ms": 0.016,
       "module_id": "mod.integrity.verify"
     },
     {
       "name": "invoke",
-      "ms": 0.057,
+      "ms": 0.045,
       "module_id": "mod.text.browse",
       "capability": "browse"
     },
@@ -181,7 +181,7 @@
     },
     {
       "name": "module_install",
-      "ms": 0.053,
+      "ms": 0.048,
       "module_id": "mod.incompatible.v2"
     },
     {
@@ -191,53 +191,53 @@
     },
     {
       "name": "invoke",
-      "ms": 0.048,
+      "ms": 0.045,
       "module_id": "mod.text.browse",
       "capability": "browse"
     },
     {
       "name": "compose_mutate",
-      "ms": 0.028,
+      "ms": 0.024,
       "composition_id": "comp.compositio.main"
     },
     {
       "name": "compose_mutate",
-      "ms": 0.016,
+      "ms": 0.015,
       "composition_id": "comp.compositio.main"
     },
     {
       "name": "compose_mutate",
-      "ms": 0.03,
+      "ms": 0.029,
       "composition_id": "comp.compositio.main"
     },
     {
       "name": "compose_mutate_fail",
-      "ms": 0.034,
+      "ms": 0.035,
       "composition_id": "comp.compositio.main"
     },
     {
       "name": "compose_mutate_fail",
-      "ms": 0.067,
+      "ms": 0.062,
       "composition_id": "comp.compositio.main"
     },
     {
       "name": "compose_mutate",
-      "ms": 0.045,
+      "ms": 0.043,
       "composition_id": "comp.compositio.main"
     },
     {
       "name": "module_install",
-      "ms": 0.058,
+      "ms": 0.069,
       "module_id": "mod.text.browse"
     },
     {
       "name": "module_install",
-      "ms": 0.057,
+      "ms": 0.051,
       "module_id": "mod.integrity.verify"
     },
     {
       "name": "module_install",
-      "ms": 0.047,
+      "ms": 0.046,
       "module_id": "mod.report.builder"
     }
   ],

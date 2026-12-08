@@ -1,14 +1,13 @@
-# FULL-REGRESSION-REPORT — NATIVITAS 3A
+# FULL-REGRESSION-REPORT — NEXUS PROBATIO
 
-Command: `python3 scripts/run_nativitas.py`
+| Suite | Result | Notes |
+| --- | --- | --- |
+| FOUNDATIO | 5/5 | protected |
+| COMPOSITIO | 3/3 + 20-step E2E | protected |
+| NATIVITAS 3A | 6/6 | development-side only |
+| MAXIMA | 7/7 | a081fd9 harden |
+| **PROBATIO** | **14/14** | independent count — not merged into MAXIMA tally |
 
-See `reports/nativitas-summary.json` for this-run evidence (do not reuse COMPOSITIO freeze numbers as NATIVITAS proof).
+AF-SEC-01..05: old reproduction + new fix evidence in `test_probatio_nexus` / `test_maxima_formal`.
 
-| Suite | Result |
-| --- | --- |
-| FOUNDATIO | 5/5 PASS |
-| COMPOSITIO | 3/3 PASS (+ 20-step E2E) |
-| NATIVITAS 3A | 6/6 PASS |
-| Phase 3B Native | **BLOCKED** |
-
-`production_clearance=false` · `live_market=0` · `nativitas_complete=false`
+Flags: `phase3a_pass=true` (dev-side scope) · `phase3b=BLOCKED` · `native_vipc=UNVERIFIED` · `nativitas_complete=false` · `production_clearance=false` · `live_market=0`

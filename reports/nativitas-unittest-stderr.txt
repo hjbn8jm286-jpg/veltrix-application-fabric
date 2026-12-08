@@ -5,7 +5,7 @@ test_traditional_window_preserved (test_foundatio_e2e.FoundatioE2ETest) ... ok
 test_measure_baseline (test_foundatio_e2e.PerformanceSmokeTest) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 0.055s
+Ran 5 tests in 0.063s
 
 OK
 
@@ -14,7 +14,7 @@ test_atomic_rollback (test_compositio_e2e.CompositioE2ETest) ... ok
 test_create_destroy_loop (test_compositio_e2e.PerformanceCompositioTest) ... ok
 
 ----------------------------------------------------------------------
-Ran 3 tests in 0.037s
+Ran 3 tests in 0.060s
 
 OK
 
@@ -26,6 +26,6 @@ test_05_native_matrix_honest (test_nativitas_3a.Nativitas3ATest) ... ok
 test_06_limitations_documented (test_nativitas_3a.Nativitas3ATest) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.628s
+Ran 6 tests in 0.870s
 
 OK

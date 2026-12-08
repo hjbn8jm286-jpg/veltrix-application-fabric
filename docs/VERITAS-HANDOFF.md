@@ -1,46 +1,29 @@
-# VERITAS-HANDOFF — Application Fabric NATIVITAS (Native Readiness)
+# VERITAS-HANDOFF — NEXUS PROBATIO / MAXIMA II
 
 | Field | Value |
 | --- | --- |
-| Path | `~/Veltrix-Application-Fabric` |
-| Branch | `application-fabric-nativitas` |
-| Phase 3A code freeze | `843606080bc446226f8ea3d2ab6da4f7dfcf2fce` |
-| Docs tip (prior stamp) | `abf717adddeb850bd67450e22e3e221f9c57f24b` |
-| 8436060↔abf717a delta | **1 file**: `docs/VERITAS-HANDOFF.md` (+1 freeze-hash line). **All 3A acceptance evidence belongs to `8436060`.** |
-| Base COMPOSITIO | `c328daa` |
-| Base FOUNDATIO | `ce33395` |
-| Prisma pin | `57c5aa9` |
-| Hub memory (3A) | `736a01b99e00239a` |
-| Hub handoff / note | `#268` / `#269` |
-| Runtime | host-bridge + PrismaLiveStore (3A) |
-| Native EL0 / IPC / GUI / business | **BLOCKED / UNVERIFIED** |
-| Mode | **integration standby** |
-| `nativitas_complete` | `false` |
-| `production_clearance` | `false` |
-| `live_market` | `0` |
+| Branch | `application-fabric-maxima-probatio` |
+| MAXIMA harden | `a081fd9` |
+| NATIVITAS 3A freeze | `8436060` — **security blocklisted for production** |
+| Hub (MAXIMA) | memory `f8e7231097164df1` · `#328`/`#329` |
+| Hub (native deps) | `#274` retained |
+| Dev ≠ VERITAS | **true** |
 
-## Evidence attribution
+## Ask of VERITAS
 
-| Artifact | Owns |
-| --- | --- |
-| `8436060` | Prisma live wiring, portable/native adapters, 3A tests, Chapter 26 docs, `reports/nativitas-summary.json` |
-| `abf717a` | Documentation stamp of freeze hash only — **not** a new acceptance run |
+1. Review AF-SEC-01..05 fix adequacy vs dual-plane model.  
+2. Do **not** treat `8436060` as security baseline.  
+3. Independent acceptance required before any production_clearance change.  
+4. Prisma pin remains 57c5aa9; b7fd29c study-only.
 
-## Reproduce (development-side, not Native)
+## Reproduce
 
 ```bash
 cd ~/Veltrix-Application-Fabric
-git checkout application-fabric-nativitas
-python3 scripts/run_foundatio.py
-python3 scripts/run_compositio.py
+git checkout application-fabric-maxima-probatio
+python3 -m unittest discover -s tests -p 'test_probatio*.py' -v
+python3 -m unittest discover -s tests -p 'test_maxima*.py' -v
 python3 scripts/run_nativitas.py
 ```
 
-## Native next
-
-1. CONVERGENTIA answers `docs/NATIVE-DEPENDENCY-REQUEST.md`
-2. Cleared env per `docs/NATIVE-RESOURCE-REQUIREMENTS.md`
-3. Execute `docs/NATIVITAS-3B-ACCEPTANCE.md`
-4. Only then freeze complete NATIVITAS candidate
-
-FEDERATIO not started. MedCore untouched. No host scope expansion this round.
+Founder approval required to update formal baseline.
