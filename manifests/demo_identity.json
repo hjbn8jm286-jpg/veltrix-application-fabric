@@ -1,0 +1,5 @@
+{
+  "note": "Host-bridge demo HMAC secret only. Not Native V-ID. Not production.",
+  "secret_hex": "1111111111111111111111111111111111111111111111111111111111111111",
+  "runtime_tier": "host-bridge"
+}

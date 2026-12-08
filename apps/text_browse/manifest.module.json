@@ -1,0 +1,45 @@
+{
+  "module_id": "mod.text.browse",
+  "app_id": "app.text.browse",
+  "version": "0.1.0",
+  "developer": "veltrix.fabric.tests",
+  "capabilities": [
+    {
+      "name": "browse",
+      "input_type": "BrowseRequest",
+      "output_type": "TextDocument",
+      "permissions": [
+        "read",
+        "file"
+      ],
+      "timeout_ms": 2000,
+      "side_effects": [
+        "update_module_state"
+      ]
+    },
+    {
+      "name": "emit",
+      "input_type": "EmitRequest",
+      "output_type": "TextDigest",
+      "permissions": [
+        "dataflow",
+        "read"
+      ],
+      "timeout_ms": 2000,
+      "side_effects": []
+    }
+  ],
+  "dependencies": [],
+  "permissions_required": [
+    "read",
+    "file",
+    "dataflow"
+  ],
+  "resource_limits": {
+    "max_file_bytes": 65536,
+    "cpu_ms": 100
+  },
+  "state_schema": "ModuleState.v1",
+  "composable": true,
+  "signature": "8ee389edd2f80e04bd77ce095ec4d8b2c3c4b739a4ff557ffdfca42b91f12899"
+}

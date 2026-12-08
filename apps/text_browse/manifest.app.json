@@ -1,0 +1,12 @@
+{
+  "app_id": "app.text.browse",
+  "name": "Text Browse",
+  "version": "0.1.0",
+  "developer": "veltrix.fabric.tests",
+  "signature": "1d6c022f72d5f06cce7a8757ac692eff532f52231d2b4d37dae4fdd1deed9f47",
+  "modules": [
+    "mod.text.browse"
+  ],
+  "traditional_window_ok": true,
+  "decomposable": true
+}

@@ -1,0 +1,5 @@
+Application Fabric FOUNDATIO sample document.
+
+This fixture is used by the host-bridge TextBrowse module.
+Integrity verification must recompute SHA-256 over the exact bytes.
+No static preset results are allowed.

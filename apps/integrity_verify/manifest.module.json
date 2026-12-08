@@ -1,0 +1,44 @@
+{
+  "module_id": "mod.integrity.verify",
+  "app_id": "app.integrity.verify",
+  "version": "0.1.0",
+  "developer": "veltrix.fabric.tests",
+  "capabilities": [
+    {
+      "name": "ingest",
+      "input_type": "VerifyRequest",
+      "output_type": "VerifyResult",
+      "permissions": [
+        "read",
+        "execute",
+        "dataflow"
+      ],
+      "timeout_ms": 2000,
+      "side_effects": [
+        "update_module_state"
+      ]
+    },
+    {
+      "name": "verify",
+      "input_type": "VerifyRequest",
+      "output_type": "VerifyResult",
+      "permissions": [
+        "execute"
+      ],
+      "timeout_ms": 2000,
+      "side_effects": []
+    }
+  ],
+  "dependencies": [],
+  "permissions_required": [
+    "read",
+    "execute",
+    "dataflow"
+  ],
+  "resource_limits": {
+    "cpu_ms": 100
+  },
+  "state_schema": "ModuleState.v1",
+  "composable": true,
+  "signature": "922d1afacf4737d51458d9965339f4110c1d9f78a556484c29086f56e88f05e0"
+}

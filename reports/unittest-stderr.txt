@@ -1,0 +1,10 @@
+test_13_step_real_composition (test_foundatio_e2e.FoundatioE2ETest) ... ok
+test_crash_isolation (test_foundatio_e2e.FoundatioE2ETest) ... ok
+test_malicious_manifest_and_cycles (test_foundatio_e2e.FoundatioE2ETest) ... ok
+test_traditional_window_preserved (test_foundatio_e2e.FoundatioE2ETest) ... ok
+test_measure_baseline (test_foundatio_e2e.PerformanceSmokeTest) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.014s
+
+OK

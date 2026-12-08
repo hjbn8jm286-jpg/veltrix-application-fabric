@@ -1,0 +1,7 @@
+{
+  "invokes": 50,
+  "total_ms": 1.967,
+  "avg_ms": 0.039,
+  "runtime_tier": "host-bridge",
+  "note": "Baseline only; not a VOS hardware gate."
+}

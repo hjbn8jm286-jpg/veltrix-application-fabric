@@ -1,0 +1,2 @@
+PRIVATE FIXTURE — should remain inaccessible after revoke.
+secret-like content must not leak across modules without grants.

@@ -1,0 +1,9 @@
+{
+  "exit_code": 0,
+  "elapsed_s": 0.065,
+  "runtime_tier": "host-bridge",
+  "native_el0": "BLOCKED",
+  "production_clearance": false,
+  "live_market": 0,
+  "pass": true
+}

@@ -1,0 +1,144 @@
+{
+  "suite": "foundatio-13-step",
+  "runtime_tier": "host-bridge",
+  "native_el0": "BLOCKED",
+  "production_clearance": false,
+  "live_market": 0,
+  "expected_digest": "d9598bef8592c91b4320c175834fbae2c683221e25c3bc5c27c0aa231d54b335",
+  "steps": [
+    {
+      "step": 1,
+      "ok": true,
+      "detail": "both modules RUNNING"
+    },
+    {
+      "step": 2,
+      "ok": true
+    },
+    {
+      "step": 3,
+      "ok": true
+    },
+    {
+      "step": 4,
+      "ok": true
+    },
+    {
+      "step": 5,
+      "ok": true
+    },
+    {
+      "step": 6,
+      "ok": true,
+      "dataflow": true
+    },
+    {
+      "step": 7,
+      "ok": true,
+      "actual_digest": "d9598bef8592c91b4320c175834fbae2c683221e25c3bc5c27c0aa231d54b335",
+      "analysis_score": 2751
+    },
+    {
+      "step": 8,
+      "ok": true,
+      "path": "/var/folders/p0/4mydp2x97t904qgfrpg4s3y00000gn/T/fabric-e2e-_i6n752k/runtime/prisma/Workspace-ws.foundatio.demo.prisma"
+    },
+    {
+      "step": 9,
+      "ok": true
+    },
+    {
+      "step": 10,
+      "ok": true,
+      "denied_after_revoke": true
+    },
+    {
+      "step": 11,
+      "ok": true,
+      "independent": true
+    },
+    {
+      "step": 12,
+      "ok": true,
+      "restored_layout_w": 480.0
+    },
+    {
+      "step": 13,
+      "ok": true,
+      "revoked_stays_revoked": true
+    }
+  ],
+  "metrics": [
+    {
+      "name": "module_install",
+      "ms": 0.068,
+      "module_id": "mod.text.browse"
+    },
+    {
+      "name": "module_install",
+      "ms": 0.05,
+      "module_id": "mod.integrity.verify"
+    },
+    {
+      "name": "layout_update",
+      "ms": 0.0,
+      "module_id": "mod.text.browse"
+    },
+    {
+      "name": "layout_update",
+      "ms": 0.0,
+      "module_id": "mod.integrity.verify"
+    },
+    {
+      "name": "compose",
+      "ms": 0.007,
+      "composition_id": "comp.foundatio.demo"
+    },
+    {
+      "name": "invoke",
+      "ms": 0.056,
+      "module_id": "mod.text.browse",
+      "capability": "browse"
+    },
+    {
+      "name": "invoke",
+      "ms": 0.026,
+      "module_id": "mod.text.browse",
+      "capability": "emit"
+    },
+    {
+      "name": "invoke",
+      "ms": 0.023,
+      "module_id": "mod.integrity.verify",
+      "capability": "ingest"
+    },
+    {
+      "name": "invoke",
+      "ms": 0.067,
+      "module_id": "mod.text.browse",
+      "capability": "browse"
+    },
+    {
+      "name": "compose",
+      "ms": 0.005,
+      "composition_id": "comp.foundatio.demo"
+    },
+    {
+      "name": "module_install",
+      "ms": 0.056,
+      "module_id": "mod.text.browse"
+    },
+    {
+      "name": "module_install",
+      "ms": 0.05,
+      "module_id": "mod.integrity.verify"
+    },
+    {
+      "name": "invoke",
+      "ms": 0.134,
+      "module_id": "mod.text.browse",
+      "capability": "browse"
+    }
+  ],
+  "pass": true
+}

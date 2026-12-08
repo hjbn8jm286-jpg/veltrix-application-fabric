@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+data/runtime/
+data/state/
+*.egg-info/
+.DS_Store
+reports/raw/
