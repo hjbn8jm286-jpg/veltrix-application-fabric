@@ -44,3 +44,7 @@ No MAXIMA V. Further Host research waves are out of scope unless founder re-auth
 2. CONVERGENTIA delivers `#274` Native stack (V-IPC, Capability, Prisma native auth, desktop/window, module/pkg, Guest resources, durable storage / `REQ-VOS-STORAGE-DURABILITY-001`).
 
 Then re-verify hashes and run Phase 3B Chapter 22 (21 steps) without Host impersonation of Native.
+
+## Continuation 2026-12-10
+
+`#274` answers `#291` / `#307` / `#309` and `REQ-VOS-STORAGE-DURABILITY-001` were reconciled in `docs/NATIVE-HANDOFF-RECONCILIATION.md`. Two Native images exist (`322b23d` vs durability `a97be7c`). Flush negotiation on a short smoke is not Guest power-loss evidence. Chapter 22 was not started. Flags unchanged.

@@ -1,0 +1,38 @@
+{
+  "program": "COMPOSITIO-EXIT",
+  "mode": "STANDBY",
+  "date": "2026-12-10",
+  "branch": "application-fabric-maxima-universalis",
+  "exit_stamp": "e1c2284",
+  "research_tip": "3c5cfc7",
+  "security_review_object": "756095a",
+  "action": "reconcile #274 handoff and storage durability; do not run Chapter 22",
+  "native_offers": {
+    "hub": [291, 307, 309],
+    "security_pin": "322b23d",
+    "security_efi_prefix": "fec828b4",
+    "security_bootfs_prefix": "61faf39f",
+    "durability_commit": "a97be7c93fe7bd6cf43e372e128838db7341f8bd",
+    "durability_smoke": "flush=1 short smoke PASS; full guest E2E NOT_RUN"
+  },
+  "storage_req": {
+    "id": "REQ-VOS-STORAGE-DURABILITY-001",
+    "veritas_report": "Veltrix-Veritas/reports/47-PROBATIO-STORAGE-DURABILITY-001.md",
+    "code_compile": "PASS",
+    "guest_media_e2e": "NOT_RUN",
+    "composition_steps_17_20": "NOT_EXECUTED"
+  },
+  "host_observation": {
+    "qemu_seen": "one qemu-system-aarch64 HORIZON/Puritas",
+    "second_guest_started": false
+  },
+  "baseline_elevated": false,
+  "phase3b": "BLOCKED",
+  "native_vipc": "UNVERIFIED",
+  "nativitas_complete": false,
+  "production_clearance": false,
+  "live_market": 0,
+  "maxima_v": "NOT_STARTED",
+  "federatio": "NOT_STARTED",
+  "veritas_756095a": "NO_INDEPENDENT_ACCEPTANCE"
+}
